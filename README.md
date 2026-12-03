@@ -9,23 +9,19 @@ optional read-mostly web server for a compatible mobile app. English and Hungari
 > "TinyPPI Mobile" is named only to say which app the web server is compatible with.
 > Dolby, Dolby Vision and other format names are trademarks of their owners.
 
-![The panel: Dolby Vision profile 7 FEL source shown as Input / Processing / Output](docs/panel-dolby-vision-fel.jpg)
-
-![The panel: SDR source rendered to Dolby Vision with generated DV metadata](docs/panel-sdr-to-dolby-vision.png)
-
 ## What it does
-- `template/cb1/*.xml` is the **editable source** (colours are `@@token@@` placeholders; labels are written in Hungarian and translated to English at build time, see `strings_en.py`).
+- `template/cb1/*.xml` is the **editable source** (colours are `@@token@@` placeholders; the panel texts are Kodi language strings of the build, `$LOCALIZE[41xxx]`, so they follow the Kodi language pack).
 - On start, and on every settings change, the service generates `media/cb1/*.xml` from the template.
 - The items of `media/` are `mount --bind`-ed over `/usr/share/kodi/media`; they are unmounted when the add-on stops (disable, quit).
 - **Do not edit `media/cb1/` directly** (it is overwritten). The `cb1-*.png` textures can be replaced directly.
 - After editing a template: Settings → Advanced → "Regenerate panel now".
-- **LibreELEC x86 with the CroqueMr Dolby Vision build only** (Kodi runs as root; needs the `cb1` panel and the `DV.*` window properties).
+- **LibreELEC x86 with the CroqueMr Dolby Vision build only** (CB1-R1.4.0 or newer: the panel texts need the build's language strings) (Kodi runs as root; needs the `cb1` panel and the `DV.*` window properties).
 
 ## Settings
 - **Backgrounds:** main panel, bottom (meter) card, playback modes panel: colour + opacity; selected row colour.
 - Every colour list shows a dot in the option's own colour, so you can see the result before choosing.
 - **Text colours:** main, values, labels, accent (green), warning (yellow), plus separate colours for column titles, column headers, section titles and values.
-- **Advanced:** language (Automatic / English / Magyar), custom hex colours (RRGGBB or AARRGGBB), skin reload, regenerate, DV data refresh at playback start.
+- **Advanced:** language of the mobile-app labels and, in Hungarian, three panel texts (Automatic / English / Magyar), custom hex colours (RRGGBB or AARRGGBB), skin reload, regenerate, DV data refresh at playback start.
 - **Mobile app:** optional web server (off by default), port, access token, control/library switch, optional MDBList API key.
 
 ## Info labels for skins

@@ -31,6 +31,11 @@ BACKGROUNDS = {
 }
 
 
+# Panel texts taken from the add-on's own wording when the add-on language is Hungarian
+# (the build ships its own machine-made Hungarian for these Kodi strings).
+HU_PANEL = {41518: 'Felskálázás', 41519: 'Útvonalak', 41620: 'Kreatív trimmek'}
+
+
 def log(msg, level=xbmc.LOGINFO):
     xbmc.log('[service.cb1.ppi] ' + msg, level)
 
@@ -88,28 +93,20 @@ def T(text):
     return strings_en.APP.get(text, text) if lang() == 'en' else text
 
 
-def _translate_panel(data):
-    """The template is written in Hungarian; replace whole attribute/element values with English."""
-    if lang() != 'en':
-        return data
-    for hu in sorted(strings_en.PANEL, key=len, reverse=True):
-        en = strings_en.PANEL[hu]
-        data = data.replace('"%s"' % hu, '"%s"' % en).replace('>%s<' % hu, '>%s<' % en)
-    return data
-
-
 def generate():
     """Build media/cb1 XML files from template/cb1 using the current settings."""
     if not os.path.isdir(TPL):
         log('template/cb1 is missing: nothing to generate', xbmc.LOGWARNING)
         return
     cm = colour_map()
+    hu = lang() == 'hu'
     os.makedirs(OUT, exist_ok=True)
     for name in os.listdir(TPL):
         with open(os.path.join(TPL, name), encoding='utf-8') as f:
             data = f.read()
         data = re.sub(r'@@([A-Za-z0-9_]+)@@', lambda mo: cm.get(mo.group(1), mo.group(0)), data)
-        data = _translate_panel(data)
+        if hu:
+            data = re.sub(r'\$LOCALIZE\[(\d+)\]', lambda mo: HU_PANEL.get(int(mo.group(1)), mo.group(0)), data)
         with open(os.path.join(OUT, name), 'w', encoding='utf-8') as f:
             f.write(data)
     log('generated: ' + ', '.join('%s=%s' % kv for kv in sorted(cm.items()) if not kv[0].startswith('c_')))

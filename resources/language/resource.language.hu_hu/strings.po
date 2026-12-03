@@ -278,8 +278,8 @@ msgid "Values – custom colour"
 msgstr "Értékek – egyéni szín"
 
 msgctxt "#32310"
-msgid "Panel language"
-msgstr "Panel nyelve"
+msgid "Mobile-app label language"
+msgstr "Mobilalkalmazás-feliratok nyelve"
 
 msgctxt "#32311"
 msgid "Automatic (Kodi language)"

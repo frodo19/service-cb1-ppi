@@ -278,7 +278,7 @@ msgid "Values – custom colour"
 msgstr ""
 
 msgctxt "#32310"
-msgid "Panel language"
+msgid "Mobile-app label language"
 msgstr ""
 
 msgctxt "#32311"
