@@ -15,7 +15,7 @@ optional read-mostly web server for a compatible mobile app. English and Hungari
 - The items of `media/` are `mount --bind`-ed over `/usr/share/kodi/media`; they are unmounted when the add-on stops (disable, quit).
 - **Do not edit `media/cb1/` directly** (it is overwritten). The `cb1-*.png` textures can be replaced directly.
 - After editing a template: Settings → Advanced → "Regenerate panel now".
-- **LibreELEC x86 with the CroqueMr Dolby Vision build only** (CB1-R1.4.0 or newer: the panel texts need the build's language strings) (Kodi runs as root; needs the `cb1` panel and the `DV.*` window properties).
+- **LibreELEC x86 with the CroqueMr Dolby Vision build only** (CB1-R2.0.0 or newer: the panel texts need the build's language strings) (Kodi runs as root; needs the `cb1` panel and the `DV.*` window properties).
 
 ## Settings
 - **Backgrounds:** main panel, bottom (meter) card, playback modes panel: colour + opacity; selected row colour.

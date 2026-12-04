@@ -33,7 +33,11 @@ BACKGROUNDS = {
 
 # Panel texts taken from the add-on's own wording when the add-on language is Hungarian
 # (the build ships its own machine-made Hungarian for these Kodi strings).
-HU_PANEL = {41518: 'Felskálázás', 41519: 'Útvonalak', 41620: 'Kreatív trimmek'}
+HU_PANEL = {41518: 'Felskálázás', 41519: 'Lejátszási lánc', 41620: 'Kreatív trimmek',
+            41618: 'Adatfolyam / kép / revízió', 41631: 'Kimeneti felbontás',
+            49701: 'Renderelő terhelése'}
+# add-on-only label (the build uses string 41701 "Render engine" for both the row and the load gauge)
+PANEL_EN = {49701: 'Render load'}
 
 
 def log(msg, level=xbmc.LOGINFO):
@@ -105,8 +109,8 @@ def generate():
         with open(os.path.join(TPL, name), encoding='utf-8') as f:
             data = f.read()
         data = re.sub(r'@@([A-Za-z0-9_]+)@@', lambda mo: cm.get(mo.group(1), mo.group(0)), data)
-        if hu:
-            data = re.sub(r'\$LOCALIZE\[(\d+)\]', lambda mo: HU_PANEL.get(int(mo.group(1)), mo.group(0)), data)
+        texts = HU_PANEL if hu else PANEL_EN
+        data = re.sub(r'\$LOCALIZE\[(\d+)\]', lambda mo: texts.get(int(mo.group(1)), mo.group(0)), data)
         with open(os.path.join(OUT, name), 'w', encoding='utf-8') as f:
             f.write(data)
     log('generated: ' + ', '.join('%s=%s' % kv for kv in sorted(cm.items()) if not kv[0].startswith('c_')))
