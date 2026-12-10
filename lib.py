@@ -32,12 +32,10 @@ BACKGROUNDS = {
 
 
 # Panel texts taken from the add-on's own wording when the add-on language is Hungarian
-# (the build ships its own machine-made Hungarian for these Kodi strings).
-HU_PANEL = {41518: 'Felskálázás', 41519: 'Lejátszási lánc', 41620: 'Kreatív trimmek',
-            41618: 'Adatfolyam / kép / revízió', 41631: 'Kimeneti felbontás',
-            49701: 'Renderelő terhelése'}
-# add-on-only label (the build uses string 41701 "Render engine" for both the row and the load gauge)
-PANEL_EN = {49701: 'Render load'}
+# (the build ships its own Hungarian; Felskalazas, Lejatszasi lanc and Kreativ trimmek were taken over by it
+# in R2.1.0, so only these two still differ from the build; 49716 is the add-on's own CPU row label)
+HU_PANEL = {41618: 'Adatfolyam / kép / revízió', 41631: 'Kimeneti felbontás', 49716: 'CPU-használat'}
+PANEL_EN = {49716: 'CPU'}
 
 
 def log(msg, level=xbmc.LOGINFO):
