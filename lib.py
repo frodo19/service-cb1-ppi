@@ -1,4 +1,4 @@
-import os, re, xbmc, xbmcaddon, xbmcvfs
+import os, re, struct, zlib, xbmc, xbmcaddon, xbmcvfs
 
 import strings_en
 
@@ -34,7 +34,7 @@ BACKGROUNDS = {
 # Panel texts taken from the add-on's own wording when the add-on language is Hungarian
 # (the build ships its own Hungarian; Felskalazas, Lejatszasi lanc and Kreativ trimmek were taken over by it
 # in R2.1.0, so only these two still differ from the build; 49716 is the add-on's own CPU row label)
-HU_PANEL = {41618: 'Adatfolyam / kép / revízió', 41631: 'Kimeneti felbontás', 49716: 'CPU-használat'}
+HU_PANEL = {41613: 'Pufferek Kép / Hang', 41618: 'Adatfolyam / kép / revízió', 41631: 'Kimeneti felbontás', 41708: 'Jeltovábbítás', 49716: 'CPU-használat'}
 PANEL_EN = {49716: 'CPU'}
 
 
@@ -70,11 +70,82 @@ def colour_map():
             p = int(ADDON.getSetting(prefix + '_alpha'))
         except ValueError:
             p = pct
+        if token == 'bg_main':
+            p += 5  # the main background is 5 % more opaque than the setting, on both panels
         m[token] = _argb(v, round(max(0, min(100, p)) * 255 / 100))
+    # the frame of the panel: one setting for both panels (the extended window has it)
+    try:
+        bp = int(ADDON.getSetting('x_bg_border_alpha'))
+    except ValueError:
+        bp = 100
+    if ADDON.getSetting('x_show_border') == 'false':
+        bp = 0
+    m['bg_border'] = _argb(_hex(ADDON.getSetting('x_bg_border_custom')) or _hex(ADDON.getSetting('x_bg_border_color')) or '262A33',
+                           round(max(0, min(100, bp)) * 255 / 100))
     m['hl'] = _argb(_pick('hl_color', '12A0C7'))
+    # selected button of the extended-info switch: the selection colour of the extended window
+    try:
+        p = int(ADDON.getSetting('x_bg_sel_alpha'))
+    except ValueError:
+        p = 90
+    m['btn_sel'] = _argb(_hex(ADDON.getSetting('x_bg_sel_custom')) or _hex(ADDON.getSetting('x_bg_sel_color')) or 'FFDEB3',
+                         round(max(0, min(100, p)) * 255 / 100))
     for token, default in TEXT_EXTRA.items():
         m[token] = _argb(_pick(token, default))
     return m
+
+
+PANEL_DIR = 'special://profile/addon_data/service.cb1.ppi/'
+
+
+def _png(w, h, rgba):
+    def chunk(t, d):
+        c = struct.pack('>I', len(d)) + t + d
+        return c + struct.pack('>I', zlib.crc32(t + d) & 0xffffffff)
+    raw = b''.join(b'\x00' + rgba[y * w * 4:(y + 1) * w * 4] for y in range(h))
+    return (b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 6, 0, 0, 0))
+            + chunk(b'IDAT', zlib.compress(raw, 9)) + chunk(b'IEND', b''))
+
+
+def bake_panel(fill, ring):
+    """One 64x64 nine-patch texture with the fill and the frame in it (fill, ring: AARRGGBB), so the frame
+    always has the size of the background (the core resizes the background of the CB1 panel). Returns its path."""
+    d = xbmcvfs.translatePath(PANEL_DIR)
+    name = 'panel-%s-%s.png' % (fill, ring)
+    path = os.path.join(d, name)
+    try:
+        os.makedirs(d, exist_ok=True)
+        if not os.path.exists(path):
+            with open(os.path.join(ROOT, 'resources', 'media', 'panel-masks.bin'), 'rb') as f:
+                mk = f.read()
+            fm, rm = mk[:4096], mk[4096:8192]
+            fa, fc = int(fill[:2], 16) / 255.0, [int(fill[i:i + 2], 16) for i in (2, 4, 6)]
+            ra, rc = int(ring[:2], 16) / 255.0, [int(ring[i:i + 2], 16) for i in (2, 4, 6)]
+            out = bytearray()
+            for i in range(4096):
+                a1 = fa * fm[i] / 255.0          # fill coverage
+                a2 = ra * rm[i] / 255.0          # frame coverage, drawn over the fill
+                a = a2 + a1 * (1 - a2)
+                if a <= 0:
+                    out += b'\x00\x00\x00\x00'
+                    continue
+                for k in range(3):
+                    out.append(int(round((rc[k] * a2 + fc[k] * a1 * (1 - a2)) / a)))
+                out.append(int(round(a * 255)))
+            tmp = path + '.tmp'
+            with open(tmp, 'wb') as f:
+                f.write(_png(64, 64, bytes(out)))
+            os.replace(tmp, path)
+            for old in os.listdir(d):
+                if old.startswith('panel-') and old.endswith('.png') and old != name:
+                    try:
+                        os.remove(os.path.join(d, old))
+                    except OSError:
+                        pass
+        return PANEL_DIR + name
+    except Exception as e:
+        log('panel texture failed: %s' % e, xbmc.LOGWARNING)
+        return ''
 
 
 def lang():
@@ -101,7 +172,10 @@ def generate():
         log('template/cb1 is missing: nothing to generate', xbmc.LOGWARNING)
         return
     cm = colour_map()
+    cm['panel_tex'] = (bake_panel(cm['bg_main'], cm['bg_border'])
+                       or 'special://home/addons/service.cb1.ppi/resources/media/panel-round.png')
     hu = lang() == 'hu'
+    cm['ext_label'] = 'Bővített infó' if hu else 'Extended info'
     os.makedirs(OUT, exist_ok=True)
     for name in os.listdir(TPL):
         with open(os.path.join(TPL, name), encoding='utf-8') as f:
@@ -112,3 +186,35 @@ def generate():
         with open(os.path.join(OUT, name), 'w', encoding='utf-8') as f:
             f.write(data)
     log('generated: ' + ', '.join('%s=%s' % kv for kv in sorted(cm.items()) if not kv[0].startswith('c_')))
+
+
+PANEL_FILE = 'special://profile/addon_data/service.cb1.ppi/panel.txt'
+
+
+def panel_get():
+    """The panel that opens: 'orig' (the build's panel) or 'ext' (the extended window); the last one used."""
+    try:
+        f = xbmcvfs.File(PANEL_FILE)
+        v = f.read().strip()
+        f.close()
+        return 'ext' if v == 'ext' else 'orig'
+    except Exception:
+        return 'orig'
+
+
+def panel_set(v):
+    v = 'ext' if v == 'ext' else 'orig'
+    xbmcgui_home().setProperty('cb1.panel', v)
+    try:
+        d = xbmcvfs.translatePath('special://profile/addon_data/service.cb1.ppi/')
+        os.makedirs(d, exist_ok=True)
+        f = xbmcvfs.File(PANEL_FILE, 'w')
+        f.write(v)
+        f.close()
+    except Exception as e:
+        log('panel memory not saved: %s' % e, xbmc.LOGWARNING)
+
+
+def xbmcgui_home():
+    import xbmcgui
+    return xbmcgui.Window(10000)

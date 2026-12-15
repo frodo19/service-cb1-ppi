@@ -1,7 +1,8 @@
 service.cb1.ppi - NOTICE / third-party and derived material
 
 1. Add-on code (*.py, settings, language files, README)
-   Written for this project. Licence: GPL-2.0-or-later (see LICENSE).
+   Written for this project. Licence: GPL-2.0-only (see LICENSE), the same as the
+   add-on it is based on (see 7).
 
 2. template/cb1/*.xml and the generated media/cb1/*.xml
    Modified versions (restyled, retranslated, parameterised) of the "cb1"
@@ -11,7 +12,9 @@ service.cb1.ppi - NOTICE / third-party and derived material
    DialogPlaybackModes.xml.
    The original authorship remains with the author of that project. The
    author (forum user CSBY) confirmed on the AVS Forum on 2026-11-15 that the
-   modified copies may be published under GPL-2.0-or-later. The panel reads
+   modified copies may be published under GPL-2.0-or-later. That permission
+   includes version 2, so the copies are distributed here under GPL-2.0-only
+   together with the rest of the add-on. The panel reads
    the DV.* window properties that the fork provides.
 
 3. media/cb1-*.png
@@ -33,7 +36,24 @@ service.cb1.ppi - NOTICE / third-party and derived material
    Optional ratings lookup through the user's own MDBList API key.
    No key is bundled; MDBList's own terms of service apply.
 
+7. Extended info window (resources/skins, resources/template, look.py, hvars.py,
+   win.py, cb1map.py)
+   Based on the add-on script.hades.ppi.window by the same author
+   (https://github.com/frodo19/script.hades.ppi.window, GPL-2.0-only), whose
+   own notice credits:
+   - LibreELEC Hades (hadesdevls, https://github.com/hadesdevls/LibreELEC-Hades):
+     the player-information panel, its values and its texts. The window is
+     similar to that panel.
+   - TinyPPI Mobile (jamal2367) and the TinyPPI add-on
+     (https://github.com/CE-Repo/tinyppi-mobile): the idea of a separate
+     player-information view.
+   - Team Kodi and the Estuary skin: the source the panel is derived from.
+   - Inter (The Inter Project Authors, https://github.com/rsms/inter): the font.
+   The licences of these projects apply to their own material.
+
 Trademarks: Dolby, Dolby Vision (Dolby Laboratories), HDR10+, DTS and other
 format names, Kodi, LibreELEC and TinyPPI belong to their respective owners
 and are used only to describe features or compatibility. No affiliation or
 endorsement is claimed.
+
+The extended info window (resources/skins, resources/template, win.py, cb1map.py) and its fonts: Inter, SIL Open Font License 1.1 (resources/skins/Default/fonts/LICENSE.txt).

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="service.cb1.ppi" name="CB1 PlayerProcessInfo" version="2.6.0" provider-name="CB1 PPI mod">
+<addon id="service.cb1.ppi" name="CB1 PlayerProcessInfo" version="2.8.10" provider-name="Frodo19">
   <requires>
     <import addon="xbmc.python" version="3.0.0"/>
   </requires>
@@ -9,17 +9,37 @@
   </extension>
   <extension point="xbmc.addon.metadata">
     <platform>linux</platform>
-    <summary lang="hu_HU">A DV PlayerProcessInfo panel testreszabható változata (magyar/angol), mobil app kompatibilis webszerverrel</summary>
+    <summary lang="hu_HU">A DV PlayerProcessInfo panel testreszabható változata (magyar/angol), bővített infó ablakkal és mobil app kompatibilis webszerverrel</summary>
     <description lang="hu_HU">Indításkor a media/ mappa tartalmát ráköti a /usr/share/kodi/media megfelelő elemeire (mount --bind), így a cb1 panel az addon mappájában szerkeszthető. A beállításokban a hátterek színe és átlátszatlansága, a szövegszínek és a nyelv állítható; a panel XML-jei a template/ mappából generálódnak. Opcionális, a TinyPPI Mobile apppal kompatibilis webszerver. Csak LibreELEC-en (Kodi root-ként fut), a CroqueMr Dolby Vision buildhez. Nem áll kapcsolatban a TinyPPI, LibreELEC vagy Kodi projektekkel.</description>
-    <summary lang="en_GB">Editable, customisable DV PlayerProcessInfo panel (English/Hungarian) with a mobile-app compatible web server</summary>
+    <summary lang="en_GB">Editable, customisable DV PlayerProcessInfo panel (English/Hungarian) with an extended info window and a mobile-app compatible web server</summary>
     <description lang="en_GB">Bind-mounts media/ over /usr/share/kodi/media so the cb1 panel can be edited from the add-on folder. Settings control background colours/opacity, text colours and language; the panel XML is generated from template/. Optional web server compatible with the TinyPPI Mobile app. LibreELEC only (Kodi runs as root), for the CroqueMr Dolby Vision build. Not affiliated with the TinyPPI, LibreELEC or Kodi projects.</description>
-    <license>GPL-2.0-or-later</license>
+    <license>GPL-2.0-only</license>
     <language>en_GB hu_HU</language>
     <assets>
       <icon>icon.png</icon>
       <fanart>fanart.jpg</fanart>
     </assets>
-    <news>2.6.0 - synced with CB1 R2.1.0: the render gauge, the Profile caption and the circuit defaults use the build's own strings (the GPU load row shows N/A when there is no GPU data), fitting fonts for the Processing captions and values; the Hungarian texts Felskálázás, Lejátszási lánc and Kreatív trimmek now come from the build, only two remain from the add-on's own wording, plus the Hungarian CPU row label (CPU-használat)
+    <news>2.8.10: licence GPL-2.0-only; NOTICE and README credit LibreELEC Hades and the add-on this window is based on.
+-  the "Jel" label of the Dolby Vision page stays short (the value did not fit).
+2.8.9: "Jeltovábbítás" and "Pufferek Kép / Hang" labels; FEL/MEL in the Format row; Video row on the CB1 page; channel layout in the overview.
+2.8.7: the render engine row of the CB1 panel shows DV.RenderBackend when the engine is empty (new CB1 build).
+2.8.6: 7.1.2 / 5.1.2 height display option (first two heights lit); the 7.1.4 and 7.1.2 options exclude each other.
+2.8.5: the GPU group of the extended window shows at once (no 1 s wait before the first reading).
+2.8.4: the extended panel on the bottom edge ends where the CB1 panel does (3 px lower).
+2.8.3: the frame settings say they apply to both panels.
+2.8.2: new switch to show/hide the panel frame; the top highlight lines option is removed.
+2.8.1: the CB1 panel frame is baked into the background texture (generated from the colour and opacity settings), so it always has the size of the background.
+2.8.0: both panels share the rounded panel texture, the frame (colour and opacity) and the width (1860 px); the CB1 panel is narrower, the extended one wider.
+2.7.8: the hint line of the playback modes menu is wider (the text was cut).
+2.7.7: the extended panel is always rounded (setting removed); the bottom-edge option lines up with the CB1 panel.
+2.7.6: new option: the extended panel can sit on the bottom edge like the CB1 panel.
+2.7.5: comment fix only.
+2.7.4: internal names no longer use the Hades name (cb1x.* properties); texts say CB1.
+2.7.3: main background 5% more opaque on both panels (extended panel colour from the CB1 settings).
+2.7.2: CPU/GPU temperature right-aligned in green (extended panel); extended panel background colour/transparency from the CB1 panel.
+2.7.1: removed duplicate Signal intent row; wider label on CB1 page; CPU/GPU MHz and memory MB on the original panel meters (from 2.6.0.5, no logos); labels from build strings.
+2.7.0 (test) - extended info window built in (from script.cb1.ppi.window): a "Bővített infó / Extended info" button on the panel (Up, then OK) switches to it, the title of the extended window (Up, then OK) switches back; the panel that was open last opens next time; the labels come from the build own strings; own colour/opacity settings for the extended window; start colours preset
+2.6.0 - synced with CB1 R2.1.0: the render gauge, the Profile caption and the circuit defaults use the build's own strings (the GPU load row shows N/A when there is no GPU data), fitting fonts for the Processing captions and values; the Hungarian texts Felskálázás, Lejátszási lánc and Kreatív trimmek now come from the build, only two remain from the add-on's own wording, plus the Hungarian CPU row label (CPU-használat)
 2.5.0 - synced with CB1 R2.0.0: new Playback modes panel (Circuits / Profiles / Upscalers tabs, taller and widened to 680 px), Processing column with captions (circuit, processing profile) and a render engine row; two more Hungarian panel texts come from the add-on's own wording
 2.4.0 - synced with CB1-R1.4.0: the panel texts now come from the build's Kodi language strings (41xxx), so the panel language follows the Kodi language pack; new compact fonts, signal display row and tab switcher; in Hungarian, three panel texts (Felskálázás, Lejátszási lánc, Kreatív trimmek) come from the add-on's own wording; the language setting now affects the mobile-app labels and these texts
 2.1.3 - aligned with the upstream CB1 build: the Dolby Vision player-led label comes from the Kodi string (41344), as in the build's own panel

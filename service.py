@@ -1,4 +1,4 @@
-import math, os, re, subprocess, xbmc, xbmcaddon, xbmcgui, xbmcvfs
+import glob, math, os, re, subprocess, xbmc, xbmcaddon, xbmcgui, xbmcvfs
 import lib, web, media
 
 ADDON = xbmcaddon.Addon()
@@ -81,6 +81,68 @@ def publish_cpu(home):
     home.setProperty('cb1.cpu', '%d%%' % round(sum(loads) / len(loads)))
 
 
+_GPU_SCLK = sorted(glob.glob('/sys/class/drm/card[0-9]/device/pp_dpm_sclk'))
+_GPU_HWMON = sorted(glob.glob('/sys/class/drm/card[0-9]/device/hwmon/hwmon*/freq1_input'))
+_CPU_FREQ = sorted(glob.glob('/sys/devices/system/cpu/cpu[0-9]*/cpufreq/scaling_cur_freq'))
+
+
+def _read(path):
+    with open(path, 'r') as f:
+        return f.read()
+
+
+def gpu_mhz():
+    """Current GPU shader clock (amdgpu): the starred line of pp_dpm_sclk, else hwmon freq1_input."""
+    for path in _GPU_SCLK:
+        try:
+            for line in _read(path).splitlines():
+                m = re.search(r'(\d+)\s*[Mm][Hh][Zz]\s*\*', line)
+                if m:
+                    return int(m.group(1))
+        except OSError:
+            pass
+    for path in _GPU_HWMON:
+        try:
+            return int(int(_read(path).strip()) / 1000000)
+        except (OSError, ValueError):
+            pass
+    return 0
+
+
+def cpu_mhz():
+    """Average current CPU clock over all cores."""
+    vals = []
+    for path in _CPU_FREQ:
+        try:
+            vals.append(int(_read(path).strip()))
+        except (OSError, ValueError):
+            pass
+    return int(sum(vals) / len(vals) / 1000) if vals else 0
+
+
+def used_mb():
+    """Used memory in MB: MemTotal - MemAvailable from /proc/meminfo."""
+    try:
+        info = dict(re.findall(r'^(MemTotal|MemAvailable):\s+(\d+)', _read('/proc/meminfo'), re.M))
+        return (int(info['MemTotal']) - int(info['MemAvailable'])) // 1024
+    except (OSError, KeyError, ValueError):
+        return 0
+
+
+def publish_clocks(home):
+    """Window(Home) properties cb1.gpumhz / cb1.cpumhz ('2600 MHz') and cb1.memmb ('2682 MB'), empty when unknown."""
+    mb = used_mb()
+    if mb > 0:
+        home.setProperty('cb1.memmb', '%d MB' % mb)
+    else:
+        home.clearProperty('cb1.memmb')
+    for key, mhz in (('cb1.gpumhz', gpu_mhz()), ('cb1.cpumhz', cpu_mhz())):
+        if mhz > 0:
+            home.setProperty(key, '%d MHz' % (round(mhz / 10.0) * 10 if key == 'cb1.cpumhz' else mhz))
+        else:
+            home.clearProperty(key)
+
+
 class Mon(xbmc.Monitor):
     def onNotification(self, sender, method, data):
         if method.startswith('VideoLibrary.On'):
@@ -117,6 +179,7 @@ class Ply(xbmc.Player):
 
 
 def main():
+    xbmcgui.Window(10000).setProperty('cb1.panel', lib.panel_get())  # the panel that opens: the last one used
     lib.generate()
     bound = []
     if os.path.isdir(DST):
@@ -136,9 +199,10 @@ def main():
     while not mon.waitForAbort(1.0):
         try:
             publish_cpu(home)
+            publish_clocks(home)
         except Exception as e:
             log('cpu property error: %s' % e, xbmc.LOGWARNING)
-    for k in ('cb1.cores', 'cb1.coresc', 'cb1.cpu'):
+    for k in ('cb1.cores', 'cb1.coresc', 'cb1.cpu', 'cb1.gpumhz', 'cb1.cpumhz', 'cb1.memmb'):
         home.clearProperty(k)
     WEB.stop()
     for dst in reversed(bound):

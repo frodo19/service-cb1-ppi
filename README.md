@@ -1,9 +1,9 @@
 # CB1 PlayerProcessInfo (service.cb1.ppi)
 
 An editable, customisable copy of the **cb1 PlayerProcessInfo panel** of the
-[CroqueMr/libreelec-x86-DV](https://github.com/CroqueMr/libreelec-x86-DV) LibreELEC build, plus an
-optional read-mostly web server for a compatible mobile app. English and Hungarian
-(Magyar) user interface.
+[CroqueMr/libreelec-x86-DV](https://github.com/CroqueMr/libreelec-x86-DV) LibreELEC build, plus
+an **extended info window** (pages: Overview, Video, Dolby Vision, Audio, System, CB1) and an optional
+read-mostly web server for a compatible mobile app. English and Hungarian (Magyar) user interface.
 
 > Not affiliated with or endorsed by the LibreELEC, Kodi, CroqueMr or TinyPPI projects.
 > "TinyPPI Mobile" is named only to say which app the web server is compatible with.
@@ -16,6 +16,13 @@ optional read-mostly web server for a compatible mobile app. English and Hungari
 - **Do not edit `media/cb1/` directly** (it is overwritten). The `cb1-*.png` textures can be replaced directly.
 - After editing a template: Settings → Advanced → "Regenerate panel now".
 - **LibreELEC x86 with the CroqueMr Dolby Vision build only** (CB1-R2.1.0 or newer: the panel texts need the build's language strings) (Kodi runs as root; needs the `cb1` panel and the `DV.*` window properties).
+
+## Two panels
+- The original CB1 panel (restyled, see above) and the **extended info window** live in the same add-on.
+- Switch between them with **Up**, then **OK**. The panel you used last opens next time.
+- Both panels use your colours and the same rounded background and frame. The frame can be switched off and coloured (it applies to both panels).
+- The extended window has an optional "dock to the bottom edge like the CB1 panel" switch, a bottom strip (CPU, GPU, memory, cache, dropped / skipped frames, CB1 modes) and, for Atmos / DTS:X, optional 7.1.4 or 7.1.2 speaker height display.
+- It reads the `DV.*` window properties of the build and Kodi's player info; its texts are in English or Hungarian.
 
 ## Settings
 - **Backgrounds:** main panel, bottom (meter) card, playback modes panel: colour + opacity; selected row colour.
@@ -179,7 +186,8 @@ Use of the MDBList API is subject to MDBList's own terms; no key is bundled.
 - **CroqueMr** ([libreelec-x86-DV](https://github.com/CroqueMr/libreelec-x86-DV)): the LibreELEC Dolby Vision build, the cb1 Player information panel this add-on customises, and the kind permission to publish modified copies of the panel files under GPL-2.0-or-later (AVS Forum, 2026-11-15).
 - **CE-Repo** ([tinyppi-mobile](https://github.com/CE-Repo/tinyppi-mobile), MIT): the mobile app whose published interface the web server is compatible with.
 - **MDBList**: the optional multi-source ratings service.
+- **LibreELEC Hades** (hadesdevls, [LibreELEC-Hades](https://github.com/hadesdevls/LibreELEC-Hades)): the extended info window is similar to its player-information panel. It is based on my own add-on [script.hades.ppi.window](https://github.com/frodo19/script.hades.ppi.window) (GPL-2.0-only), which credits Hades, TinyPPI Mobile (jamal2367), Team Kodi / Estuary and Inter (see `NOTICE.txt`).
 - **Kodi** and **LibreELEC** teams.
 
 ## Licence
-GPL-2.0-or-later, see `LICENSE` and `NOTICE.txt` (third-party and derived material).
+GPL-2.0-only, see `LICENSE` and `NOTICE.txt` (third-party and derived material).
