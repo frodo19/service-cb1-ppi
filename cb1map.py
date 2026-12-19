@@ -207,7 +207,12 @@ def _extra(v):
     """Versions, Dolby Vision / HDR10+ source values from the CB1 properties."""
     st = _static()
     eng = _known(cb('DV.Engine'))
-    if eng or st.get('os'):
+    # the release of the CB1 build is in System.OSVersionInfo (the skins read it there); DV.Engine is the engine's own version,
+    # which does not always change with the release
+    rel = re.search(r'CB1[\s_-]*R?\s*(\d+(?:\.\d+)+)', xbmc.getInfoLabel('System.OSVersionInfo') or '', re.I)
+    if rel:
+        v['sys.osname'] = rel.group(1)
+    elif eng or st.get('os'):
         v['sys.osname'] = (eng.replace('CB1', '').strip() or st.get('os', ''))
     if st.get('build'):
         v['sys.build'] = st['build']
@@ -382,6 +387,8 @@ def compute():
         v['out.display'] = disp
     elif st.get('conn'):
         v['out.display'] = st['conn']
+    if scr and not _same_mode(scr, v.get('out.display', '')):
+        v['out.modediff'] = '1'
     hf = _known(cb('DV.HdmiFormat'))
     if hf:
         v['out.colorspace'] = hf
@@ -419,6 +426,20 @@ def compute():
     return v
 
 
+def _mode_key(text):
+    """(width, height, refresh) of a text like '1920x1080 @ 23.98 Hz'; None if it cannot be read."""
+    m = re.search(r'(\d{3,5})\s*[x\u00d7]\s*(\d{3,5}).*?(\d+(?:[.,]\d+)?)\s*hz', text or '', re.I)
+    if not m:
+        return None
+    return (int(m.group(1)), int(m.group(2)), round(float(m.group(3).replace(',', '.')), 2))
+
+
+def _same_mode(a, b):
+    """True when the output mode and the display line describe the same resolution and refresh rate."""
+    ka, kb = _mode_key(a), _mode_key(b)
+    return ka is not None and ka == kb
+
+
 def publish(home):
     """Set the cb1x.* properties; the ones that are no longer known are cleared."""
     vals = compute()
@@ -449,6 +470,7 @@ def dump():
     lines += ['', '## other labels']
     for n in EXTRA:
         lines.append('%s = %s' % (n, xbmc.getInfoLabel(n)))
+    lines += ['', '## System.OSVersionInfo = %s' % xbmc.getInfoLabel('System.OSVersionInfo')]
     lines += ['', '## the cb1x.* values worked out from them']
     for k, val in sorted(compute().items()):
         lines.append('cb1x.%s = %s' % (k, val))

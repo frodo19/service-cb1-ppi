@@ -227,7 +227,7 @@
   <include name="DVBlockChips">
     <param name="list"/><param name="fill" default="FF2E3539"/><param name="color" default="FFE6ECEE"/>
     <definition>
-      <control type="grouplist"><height>42</height><orientation>horizontal</orientation><itemgap>6</itemgap><visible>!String.IsEmpty(Window(playerprocessinfo).Property($PARAM[list]))</visible>
+      <control type="grouplist"><height>42</height><orientation>horizontal</orientation><itemgap>6</itemgap><visible>String.Contains(Window(playerprocessinfo).Property($PARAM[list]),L1) | String.Contains(Window(playerprocessinfo).Property($PARAM[list]),L2) | String.Contains(Window(playerprocessinfo).Property($PARAM[list]),L3) | String.Contains(Window(playerprocessinfo).Property($PARAM[list]),L4) | String.Contains(Window(playerprocessinfo).Property($PARAM[list]),L5) | String.Contains(Window(playerprocessinfo).Property($PARAM[list]),L6) | String.Contains(Window(playerprocessinfo).Property($PARAM[list]),L8) | String.Contains(Window(playerprocessinfo).Property($PARAM[list]),L9) | String.Contains(Window(playerprocessinfo).Property($PARAM[list]),L254) | String.Contains(Window(playerprocessinfo).Property($PARAM[list]),L255)</visible>
         <include content="DVBlockChip"><param name="list" value="$PARAM[list]"/><param name="level" value="L1"/><param name="width" value="36"/><param name="fill" value="$PARAM[fill]"/><param name="color" value="$PARAM[color]"/></include>
         <include content="DVBlockChip"><param name="list" value="$PARAM[list]"/><param name="level" value="L2"/><param name="width" value="36"/><param name="fill" value="$PARAM[fill]"/><param name="color" value="$PARAM[color]"/></include>
         <include content="DVBlockChip"><param name="list" value="$PARAM[list]"/><param name="level" value="L3"/><param name="width" value="36"/><param name="fill" value="$PARAM[fill]"/><param name="color" value="$PARAM[color]"/></include>
@@ -498,7 +498,7 @@
       <right>42</right><bottom>66</bottom><width>680</width><height>510</height>
       <control type="image" id="9101">
         <width>680</width><height>510</height>
-        <texture border="30" colordiffuse="@@bg_modes@@">special://xbmc/media/cb1-switch-panel.png</texture>
+        <texture border="30">@@switch_tex@@</texture>
       </control>
       <control type="label" id="1">
         <left>24</left><top>19</top><width>632</width><height>32</height>

@@ -20,7 +20,7 @@ TEXT = {
 # token -> (setting prefix, default RRGGBB)
 BACKGROUNDS = {
     'bg_main': ('bg_main', '0D0E12'), 'bg_card': ('bg_card', '1E2128'), 'bg_card2': ('bg_card2', '2A2E37'),
-    'bg_box': ('bg_box', '14171C'), 'bg_btn': ('bg_btn', '15181E'), 'bg_sel': ('bg_sel', 'FFDEB3'),
+    'bg_box': ('bg_box', '14171C'), 'bg_btn': ('bg_btn', '15181E'), 'bg_sel': ('bg_sel', '4FC3F7'),
     'bg_tab': ('bg_tab', '20242C'), 'bg_mode': ('bg_mode', '000000'), 'bg_spk_on': ('bg_spk_on', 'FFDEB3'), 'bg_hgt_on': ('bg_hgt_on', '4FC3F7'), 'bg_spk_off': ('bg_spk_off', '0D0E12'),
 }
 BORDER = ('bg_border', '262A33')

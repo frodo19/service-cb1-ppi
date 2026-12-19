@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="service.cb1.ppi" name="CB1 PlayerProcessInfo" version="2.8.10" provider-name="Frodo19">
+<addon id="service.cb1.ppi" name="CB1 PlayerProcessInfo" version="2.8.12" provider-name="Frodo19">
   <requires>
     <import addon="xbmc.python" version="3.0.0"/>
   </requires>
@@ -19,7 +19,9 @@
       <icon>icon.png</icon>
       <fanart>fanart.jpg</fanart>
     </assets>
-    <news>2.8.10: licence GPL-2.0-only; NOTICE and README credit LibreELEC Hades and the add-on this window is based on.
+    <news>2.8.12: checked against the new CB1 build; the Playback modes window has the same frame as the panels (the frame settings apply to all panels, the frame opacity is on the Backgrounds page); "átlag" instead of "átl" in the Hungarian labels; no empty row under "Sent to TV" when there is no metadata level to show; the Mód row of the Video page only when it differs from the display; wider render engine value; "Alkalmazott mód" label; the selected tab / focus colour defaults to light blue.
+2.8.11: the CB1 version in the extended window comes from System.OSVersionInfo (as the skins read it); DV.Engine is only the fallback, as it is the engine version and does not always change with the release
+2.8.10: licence GPL-2.0-only; NOTICE and README credit LibreELEC Hades and the add-on this window is based on.
 -  the "Jel" label of the Dolby Vision page stays short (the value did not fit).
 2.8.9: "Jeltovábbítás" and "Pufferek Kép / Hang" labels; FEL/MEL in the Format row; Video row on the CB1 page; channel layout in the overview.
 2.8.7: the render engine row of the CB1 panel shows DV.RenderBackend when the engine is empty (new CB1 build).

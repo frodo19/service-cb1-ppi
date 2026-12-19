@@ -1822,8 +1822,8 @@ msgid "Section heading lines and small cards opacity"
 msgstr "Section heading lines and small cards opacity"
 
 msgctxt "#32016"
-msgid "Panel border (both panels)"
-msgstr "Panel border (both panels)"
+msgid "Panel border (all panels)"
+msgstr "Panel border (all panels)"
 
 msgctxt "#32020"
 msgid "Main text"
@@ -2167,11 +2167,11 @@ msgid "Panel on the bottom edge, like the CB1 panel"
 msgstr ""
 
 msgctxt "#30404"
-msgid "Panel frame opacity (both panels)"
+msgid "Panel frame opacity (all panels)"
 msgstr ""
 
 msgctxt "#30405"
-msgid "Show the panel frame (both panels)"
+msgid "Show the panel frame (all panels)"
 msgstr ""
 
 msgctxt "#32649"

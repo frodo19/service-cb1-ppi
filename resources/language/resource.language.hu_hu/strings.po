@@ -1822,8 +1822,8 @@ msgid "Section heading lines and small cards opacity"
 msgstr "A szakaszcím-vonalak és kis kártyák átlátszatlansága"
 
 msgctxt "#32016"
-msgid "Panel border (both panels)"
-msgstr "A panel kerete (mindkét panelen)"
+msgid "Panel border (all panels)"
+msgstr "A panel kerete (minden panelen)"
 
 msgctxt "#32020"
 msgid "Main text"
@@ -2167,12 +2167,12 @@ msgid "Panel on the bottom edge, like the CB1 panel"
 msgstr "A panel a kép aljára kerül, mint a CB1 panelje"
 
 msgctxt "#30404"
-msgid "Panel frame opacity (both panels)"
-msgstr "A panel keretének átlátszatlansága (mindkét panelen)"
+msgid "Panel frame opacity (all panels)"
+msgstr "A keret átlátszatlansága (minden panelen)"
 
 msgctxt "#30405"
-msgid "Show the panel frame (both panels)"
-msgstr "A panel keretének megjelenítése (mindkét panelen)"
+msgid "Show the panel frame (all panels)"
+msgstr "A panel keretének megjelenítése (minden panelen)"
 
 msgctxt "#32649"
 msgid "Show the height channels for Atmos / DTS:X (7.1.2 / 5.1.2 assumed, only the first two heights)"

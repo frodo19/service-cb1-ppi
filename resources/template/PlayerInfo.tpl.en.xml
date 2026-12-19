@@ -3498,7 +3498,7 @@
 					<control type="group">
 						<width>530</width>
 						<height>32</height>
-						<visible>!String.IsEmpty(Window(Home).Property(cb1x.out.mode))</visible>
+						<visible>!String.IsEmpty(Window(Home).Property(cb1x.out.mode)) + !String.IsEmpty(Window(Home).Property(cb1x.out.modediff))</visible>
 						<control type="label">
 							<left>0</left>
 							<top>0</top>
@@ -12377,8 +12377,8 @@
 <control type="image"><left>0</left><bottom>0</bottom><width>530</width><height>1</height><texture colordiffuse="@@bg_card@@">colors-white.png</texture><aspectratio>stretch</aspectratio></control>
 </control>
 <control type="group"><width>530</width><height>32</height><visible>[!String.IsEmpty(Window(playerprocessinfo).Property(DV.Engine)) + !String.IsEqual(Window(playerprocessinfo).Property(DV.Engine),N/A)]</visible>
-<control type="label"><left>0</left><top>0</top><width>230</width><height>32</height><aligny>center</aligny><font>font10</font><textcolor>@@t_label@@</textcolor><label>$LOCALIZE[41701]</label><align>left</align></control>
-<control type="label"><left>230</left><top>0</top><width>300</width><height>32</height><aligny>center</aligny><font>font10</font><textcolor>@@t_main@@</textcolor><label>$INFO[Window(playerprocessinfo).Property(DV.Engine)]</label><align>right</align><scroll>false</scroll></control>
+<control type="label"><left>0</left><top>0</top><width>170</width><height>32</height><aligny>center</aligny><font>font10</font><textcolor>@@t_label@@</textcolor><label>$LOCALIZE[41701]</label><align>left</align></control>
+<control type="label"><left>170</left><top>0</top><width>360</width><height>32</height><aligny>center</aligny><font>font10</font><textcolor>@@t_main@@</textcolor><label>$INFO[Window(playerprocessinfo).Property(DV.Engine)]</label><align>right</align><scroll>false</scroll></control>
 <control type="image"><left>0</left><bottom>0</bottom><width>530</width><height>1</height><texture colordiffuse="@@bg_card@@">colors-white.png</texture><aspectratio>stretch</aspectratio></control>
 </control>
 <control type="group"><width>530</width><height>32</height><visible>[!String.IsEmpty(Window(playerprocessinfo).Property(DV.Circuit)) + !String.IsEqual(Window(playerprocessinfo).Property(DV.Circuit),N/A)]</visible>
@@ -12556,8 +12556,8 @@
 <control type="image"><left>0</left><bottom>0</bottom><width>530</width><height>1</height><texture colordiffuse="@@bg_card@@">colors-white.png</texture><aspectratio>stretch</aspectratio></control>
 </control>
 <control type="group"><width>530</width><height>32</height><visible>[!String.IsEmpty(Window(playerprocessinfo).Property(DV.RequestedPolicy)) + !String.IsEqual(Window(playerprocessinfo).Property(DV.RequestedPolicy),N/A)]</visible>
-<control type="label"><left>0</left><top>0</top><width>110</width><height>32</height><aligny>center</aligny><font>font10</font><textcolor>@@t_label@@</textcolor><label>Requested</label><align>left</align></control>
-<control type="label"><left>110</left><top>0</top><width>420</width><height>32</height><aligny>center</aligny><font>font10</font><textcolor>@@t_main@@</textcolor><label>$INFO[Window(playerprocessinfo).Property(DV.RequestedPolicy)]</label><align>right</align><scroll>false</scroll></control>
+<control type="label"><left>0</left><top>0</top><width>170</width><height>32</height><aligny>center</aligny><font>font10</font><textcolor>@@t_label@@</textcolor><label>Applied</label><align>left</align></control>
+<control type="label"><left>170</left><top>0</top><width>360</width><height>32</height><aligny>center</aligny><font>font10</font><textcolor>@@t_main@@</textcolor><label>$INFO[Window(playerprocessinfo).Property(DV.RequestedPolicy)]</label><align>right</align><scroll>false</scroll></control>
 <control type="image"><left>0</left><bottom>0</bottom><width>530</width><height>1</height><texture colordiffuse="@@bg_card@@">colors-white.png</texture><aspectratio>stretch</aspectratio></control>
 </control>
 <control type="group"><width>530</width><height>32</height><visible>[!String.IsEmpty(Window(playerprocessinfo).Property(DV.AtomicResult)) + !String.IsEqual(Window(playerprocessinfo).Property(DV.AtomicResult),N/A)]</visible>

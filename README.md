@@ -20,7 +20,7 @@ read-mostly web server for a compatible mobile app. English and Hungarian (Magya
 ## Two panels
 - The original CB1 panel (restyled, see above) and the **extended info window** live in the same add-on.
 - Switch between them with **Up**, then **OK**. The panel you used last opens next time.
-- Both panels use your colours and the same rounded background and frame. The frame can be switched off and coloured (it applies to both panels).
+- The panels and the playback modes window use your colours and the same rounded background and frame. The frame can be switched off and coloured (it applies to all windows).
 - The extended window has an optional "dock to the bottom edge like the CB1 panel" switch, a bottom strip (CPU, GPU, memory, cache, dropped / skipped frames, CB1 modes) and, for Atmos / DTS:X, optional 7.1.4 or 7.1.2 speaker height display.
 - It reads the `DV.*` window properties of the build and Kodi's player info; its texts are in English or Hungarian.
 

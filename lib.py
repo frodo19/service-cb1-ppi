@@ -34,7 +34,8 @@ BACKGROUNDS = {
 # Panel texts taken from the add-on's own wording when the add-on language is Hungarian
 # (the build ships its own Hungarian; Felskalazas, Lejatszasi lanc and Kreativ trimmek were taken over by it
 # in R2.1.0, so only these two still differ from the build; 49716 is the add-on's own CPU row label)
-HU_PANEL = {41613: 'Pufferek Kép / Hang', 41618: 'Adatfolyam / kép / revízió', 41631: 'Kimeneti felbontás', 41708: 'Jeltovábbítás', 49716: 'CPU-használat'}
+HU_PANEL = {41613: 'Pufferek Kép / Hang', 41618: 'Adatfolyam / kép / revízió', 41631: 'Kimeneti felbontás', 41708: 'Jeltovábbítás', 49716: 'CPU-használat',
+            41608: 'AI előtt min/max/átlag', 41622: 'DV L1 min/max/átlag', 41623: 'DV L3 min/max/átlag', 41656: 'L1 PQ max/átlag', 41657: 'L1 PQ min/max/átlag', 41658: 'L1 nit max/átlag', 41659: 'L1 nit min/max/átlag', 41665: 'L3 eltolás max/átlag', 41666: 'L3 eltolás min/max/átlag', 41693: 'Kimenet L1 min/max/átlag'}
 PANEL_EN = {49716: 'CPU'}
 
 
@@ -88,7 +89,7 @@ def colour_map():
         p = int(ADDON.getSetting('x_bg_sel_alpha'))
     except ValueError:
         p = 90
-    m['btn_sel'] = _argb(_hex(ADDON.getSetting('x_bg_sel_custom')) or _hex(ADDON.getSetting('x_bg_sel_color')) or 'FFDEB3',
+    m['btn_sel'] = _argb(_hex(ADDON.getSetting('x_bg_sel_custom')) or _hex(ADDON.getSetting('x_bg_sel_color')) or '4FC3F7',
                          round(max(0, min(100, p)) * 255 / 100))
     for token, default in TEXT_EXTRA.items():
         m[token] = _argb(_pick(token, default))
@@ -107,16 +108,16 @@ def _png(w, h, rgba):
             + chunk(b'IDAT', zlib.compress(raw, 9)) + chunk(b'IEND', b''))
 
 
-def bake_panel(fill, ring):
+def bake_panel(fill, ring, prefix='panel', masks='panel-masks.bin'):
     """One 64x64 nine-patch texture with the fill and the frame in it (fill, ring: AARRGGBB), so the frame
     always has the size of the background (the core resizes the background of the CB1 panel). Returns its path."""
     d = xbmcvfs.translatePath(PANEL_DIR)
-    name = 'panel-%s-%s.png' % (fill, ring)
+    name = '%s-%s-%s.png' % (prefix, fill, ring)
     path = os.path.join(d, name)
     try:
         os.makedirs(d, exist_ok=True)
         if not os.path.exists(path):
-            with open(os.path.join(ROOT, 'resources', 'media', 'panel-masks.bin'), 'rb') as f:
+            with open(os.path.join(ROOT, 'resources', 'media', masks), 'rb') as f:
                 mk = f.read()
             fm, rm = mk[:4096], mk[4096:8192]
             fa, fc = int(fill[:2], 16) / 255.0, [int(fill[i:i + 2], 16) for i in (2, 4, 6)]
@@ -137,7 +138,7 @@ def bake_panel(fill, ring):
                 f.write(_png(64, 64, bytes(out)))
             os.replace(tmp, path)
             for old in os.listdir(d):
-                if old.startswith('panel-') and old.endswith('.png') and old != name:
+                if old.startswith(prefix + '-') and old.endswith('.png') and old != name:
                     try:
                         os.remove(os.path.join(d, old))
                     except OSError:
@@ -174,6 +175,9 @@ def generate():
     cm = colour_map()
     cm['panel_tex'] = (bake_panel(cm['bg_main'], cm['bg_border'])
                        or 'special://home/addons/service.cb1.ppi/resources/media/panel-round.png')
+    # the core resizes the background of the modes window too: the frame is baked into it
+    cm['switch_tex'] = (bake_panel(cm['bg_modes'], cm['bg_border'], 'switch', 'switch-masks.bin')
+                        or 'special://xbmc/media/cb1-switch-panel.png')
     hu = lang() == 'hu'
     cm['ext_label'] = 'Bővített infó' if hu else 'Extended info'
     os.makedirs(OUT, exist_ok=True)
