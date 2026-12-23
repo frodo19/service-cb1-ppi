@@ -20,12 +20,12 @@ read-mostly web server for a compatible mobile app. English and Hungarian (Magya
 ## Two panels
 - The original CB1 panel (restyled, see above) and the **extended info window** live in the same add-on.
 - Switch between them with **Up**, then **OK**. The panel you used last opens next time.
-- The panels and the playback modes window use your colours and the same rounded background and frame. The frame can be switched off and coloured (it applies to all windows).
+- The panels, the playback modes window and the Video Analyzer strip use your colours and the same rounded background and frame. The frame can be switched off and coloured (it applies to all windows). The Video Analyzer background has its own opacity setting.
 - The extended window has an optional "dock to the bottom edge like the CB1 panel" switch, a bottom strip (CPU, GPU, memory, cache, dropped / skipped frames, CB1 modes) and, for Atmos / DTS:X, optional 7.1.4 or 7.1.2 speaker height display.
 - It reads the `DV.*` window properties of the build and Kodi's player info; its texts are in English or Hungarian.
 
 ## Settings
-- **Backgrounds:** main panel, bottom (meter) card, playback modes panel: colour + opacity; selected row colour.
+- **Backgrounds:** main panel, bottom (meter) card, playback modes panel: colour + opacity; Video Analyzer strip: opacity (the colour of the main panel); selected row colour.
 - Every colour list shows a dot in the option's own colour, so you can see the result before choosing.
 - **Text colours:** main, values, labels, accent (green), warning (yellow), plus separate colours for column titles, column headers, section titles and values.
 - **Advanced:** language of the mobile-app labels and, in Hungarian, three panel texts (Automatic / English / Magyar), custom hex colours (RRGGBB or AARRGGBB), skin reload, regenerate, DV data refresh at playback start.

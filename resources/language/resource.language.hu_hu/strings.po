@@ -165,6 +165,10 @@ msgctxt "#32659"
 msgid "Playback modes panel – custom colour"
 msgstr "Módválasztó panel – egyéni szín"
 
+msgctxt "#32672"
+msgid "Video analyzer opacity"
+msgstr "Videoelemző átlátszatlansága"
+
 msgctxt "#32660"
 msgid "Selected row – custom colour"
 msgstr "Kijelölt sor – egyéni szín"

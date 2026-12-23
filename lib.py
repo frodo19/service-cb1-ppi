@@ -73,7 +73,14 @@ def colour_map():
             p = pct
         if token == 'bg_main':
             p += 5  # the main background is 5 % more opaque than the setting, on both panels
+            main_colour = v
         m[token] = _argb(v, round(max(0, min(100, p)) * 255 / 100))
+    # the strip of the Video Analyzer: the colour of the main panel, its own opacity (same +5 % as the main panel)
+    try:
+        ap = int(ADDON.getSetting('bg_analyzer_alpha'))
+    except ValueError:
+        ap = BACKGROUNDS['bg_main'][2]
+    m['bg_analyzer'] = _argb(main_colour, round(max(0, min(100, ap + 5)) * 255 / 100))
     # the frame of the panel: one setting for both panels (the extended window has it)
     try:
         bp = int(ADDON.getSetting('x_bg_border_alpha'))
@@ -178,8 +185,11 @@ def generate():
     # the core resizes the background of the modes window too: the frame is baked into it
     cm['switch_tex'] = (bake_panel(cm['bg_modes'], cm['bg_border'], 'switch', 'switch-masks.bin')
                         or 'special://xbmc/media/cb1-switch-panel.png')
+    # the Video Analyzer strip of the new build: same frame as the panels, its own opacity
+    cm['analyzer_tex'] = (bake_panel(cm['bg_analyzer'], cm['bg_border'], 'analyzer')
+                          or 'special://xbmc/media/cb1-glass.png')
     hu = lang() == 'hu'
-    cm['ext_label'] = 'Bővített infó' if hu else 'Extended info'
+    cm['ext_label'] = 'Bővített' if hu else 'Extended'
     os.makedirs(OUT, exist_ok=True)
     for name in os.listdir(TPL):
         with open(os.path.join(TPL, name), encoding='utf-8') as f:

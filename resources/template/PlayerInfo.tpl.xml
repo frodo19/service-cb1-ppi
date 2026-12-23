@@ -90,10 +90,12 @@
 				<scrollspeed>40</scrollspeed>
 			</control>
 			<control type="button" id="5570">
-				<left>30</left><top>20</top><width>300</width><height>56</height>
+				<left>30</left><top>20</top><width>270</width><height>56</height>
 				<label/><texturefocus@@sb@@ colordiffuse="@@bg_sel@@">@@stex@@</texturefocus><texturenofocus />
 				<onclick>SetProperty(cb1_ppi_window.toorig,true,Home)</onclick>
 				<onclick>SetProperty(cb1_ppi_window.close,true,Home)</onclick>
+				<onup>SetProperty(cb1_ppi_window.toorig,true,Home)</onup>
+				<onup>SetProperty(cb1_ppi_window.close,true,Home)</onup>
 				<ondown condition="String.IsEqual(Window(Home).Property(ExtInfoPage),5555)">5555</ondown>
 				<ondown condition="String.IsEqual(Window(Home).Property(ExtInfoPage),5556)">5556</ondown>
 				<ondown condition="String.IsEqual(Window(Home).Property(ExtInfoPage),5557)">5557</ondown>
@@ -117,36 +119,36 @@
 				<onright condition="String.IsEmpty(Window(Home).Property(ExtInfoPage))">5556</onright>
 				<visible>Player.HasVideo</visible>
 			</control>
-			<control type="image"><left>158</left><top>82</top><width>28</width><height>28</height>
+			<control type="image"><left>151</left><top>82</top><width>28</width><height>28</height>
 				<texture colordiffuse="@@t_value@@">special://home/addons/service.cb1.ppi/resources/media/up.png</texture><visible>Player.HasVideo</visible>
 			</control>
 			<control type="label">
-				<left>44</left>
+				<left>30</left>
 				<top>16</top>
-				<width>956</width>
+				<width>270</width>
 				<height>64</height>
 				<aligny>center</aligny>
-				<font>font37</font>
+				<font>font12</font>
 				<textcolor>@@t_main@@</textcolor>
 				<label>Lejátszóinformáció</label>
 				<visible>String.IsEmpty(Window(Home).Property(cb1x.sum.state)) + !Control.HasFocus(5570)</visible>
-				<align>left</align>
+				<align>center</align>
 				<disabledcolor>40FFFFFF</disabledcolor>
 				<selectedcolor>FFFFB70F</selectedcolor>
 				<scroll estuary="false">true</scroll>
 				<scrollspeed>40</scrollspeed>
 			</control>
 			<control type="label">
-				<left>44</left>
+				<left>30</left>
 				<top>16</top>
-				<width>956</width>
+				<width>270</width>
 				<height>64</height>
 				<aligny>center</aligny>
-				<font>font37</font>
+				<font>font12</font>
 				<textcolor>FF0D0E12</textcolor>
 				<label>Lejátszóinformáció</label>
 				<visible>String.IsEmpty(Window(Home).Property(cb1x.sum.state)) + Control.HasFocus(5570)</visible>
-				<align>left</align>
+				<align>center</align>
 				<disabledcolor>40FFFFFF</disabledcolor>
 				<selectedcolor>FFFFB70F</selectedcolor>
 				<scroll estuary="false">true</scroll>
@@ -12517,8 +12519,8 @@ Küldött: amit a kijelző kap.</label>
 <control type="grouplist"><left>1186</left><top>156</top><width>530</width><height>494</height><orientation>vertical</orientation><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords>
 <control type="group"><width>530</width><height>44</height><control type="label"><left>0</left><top>0</top><width>530</width><height>36</height><aligny>center</aligny><font>font20_title</font><textcolor>@@t_section@@</textcolor><label>[UPPERCASE]Kimenet[/UPPERCASE]</label><align>left</align></control></control>
 <control type="group"><width>530</width><height>32</height><visible>[!String.IsEmpty(Window(playerprocessinfo).Property(DV.Display)) + !String.IsEqual(Window(playerprocessinfo).Property(DV.Display),N/A)]</visible>
-<control type="label"><left>0</left><top>0</top><width>270</width><height>32</height><aligny>center</aligny><font>font10</font><textcolor>@@t_label@@</textcolor><label>$LOCALIZE[41631]</label><align>left</align></control>
-<control type="label"><left>270</left><top>0</top><width>260</width><height>32</height><aligny>center</aligny><font>font10</font><textcolor>@@t_main@@</textcolor><label>$INFO[Window(playerprocessinfo).Property(DV.Display)]</label><align>right</align><scroll>false</scroll></control>
+<control type="label"><left>0</left><top>0</top><width>200</width><height>32</height><aligny>center</aligny><font>font10</font><textcolor>@@t_label@@</textcolor><label>$LOCALIZE[41631]</label><align>left</align></control>
+<control type="label"><left>200</left><top>0</top><width>330</width><height>32</height><aligny>center</aligny><font>font10</font><textcolor>@@t_main@@</textcolor><label>$INFO[Window(playerprocessinfo).Property(DV.Display)]</label><align>right</align><scroll>false</scroll></control>
 <control type="image"><left>0</left><bottom>0</bottom><width>530</width><height>1</height><texture colordiffuse="@@bg_card@@">colors-white.png</texture><aspectratio>stretch</aspectratio></control>
 </control>
 <control type="group"><width>530</width><height>32</height><visible>[!String.IsEmpty(Window(playerprocessinfo).Property(DV.SignalDisplay)) + !String.IsEqual(Window(playerprocessinfo).Property(DV.SignalDisplay),N/A)]</visible>
@@ -12599,6 +12601,41 @@ Küldött: amit a kijelző kap.</label>
 <control type="group"><width>530</width><height>32</height><visible>!String.IsEmpty(Window(Home).Property(cb1x.cb1.SignalIntent))</visible>
 <control type="label"><left>0</left><top>0</top><width>230</width><height>32</height><aligny>center</aligny><font>font10</font><textcolor>@@t_label@@</textcolor><label>$LOCALIZE[41708]</label><align>left</align></control>
 <control type="label"><left>230</left><top>0</top><width>300</width><height>32</height><aligny>center</aligny><font>font10</font><textcolor>@@t_main@@</textcolor><label>$INFO[Window(Home).Property(cb1x.cb1.SignalIntent)]</label><align>right</align><scroll>false</scroll></control>
+<control type="image"><left>0</left><bottom>0</bottom><width>530</width><height>1</height><texture colordiffuse="@@bg_card@@">colors-white.png</texture><aspectratio>stretch</aspectratio></control>
+</control>
+<control type="group"><width>530</width><height>32</height><visible>[!String.IsEmpty(Window(playerprocessinfo).Property(DV.LinkType)) + !String.IsEqual(Window(playerprocessinfo).Property(DV.LinkType),N/A)]</visible>
+<control type="label"><left>0</left><top>0</top><width>230</width><height>32</height><aligny>center</aligny><font>font10</font><textcolor>@@t_label@@</textcolor><label>$LOCALIZE[41764]</label><align>left</align></control>
+<control type="label"><left>230</left><top>0</top><width>300</width><height>32</height><aligny>center</aligny><font>font10</font><textcolor>@@t_main@@</textcolor><label>$INFO[Window(playerprocessinfo).Property(DV.LinkType)]</label><align>right</align><scroll>false</scroll></control>
+<control type="image"><left>0</left><bottom>0</bottom><width>530</width><height>1</height><texture colordiffuse="@@bg_card@@">colors-white.png</texture><aspectratio>stretch</aspectratio></control>
+</control>
+<control type="group"><width>530</width><height>32</height><visible>!String.IsEmpty(Window(Home).Property(cb1x.cb1.LinkRequest))</visible>
+<control type="label"><left>0</left><top>0</top><width>230</width><height>32</height><aligny>center</aligny><font>font10</font><textcolor>@@t_label@@</textcolor><label>$LOCALIZE[41757]</label><align>left</align></control>
+<control type="label"><left>230</left><top>0</top><width>300</width><height>32</height><aligny>center</aligny><font>font10</font><textcolor>@@t_main@@</textcolor><label>$INFO[Window(Home).Property(cb1x.cb1.LinkRequest)]</label><align>right</align><scroll>false</scroll></control>
+<control type="image"><left>0</left><bottom>0</bottom><width>530</width><height>1</height><texture colordiffuse="@@bg_card@@">colors-white.png</texture><aspectratio>stretch</aspectratio></control>
+</control>
+<control type="group"><width>530</width><height>32</height><visible>[!String.IsEmpty(Window(playerprocessinfo).Property(DV.LinkFormat)) + !String.IsEqual(Window(playerprocessinfo).Property(DV.LinkFormat),N/A)]</visible>
+<control type="label"><left>0</left><top>0</top><width>230</width><height>32</height><aligny>center</aligny><font>font10</font><textcolor>@@t_label@@</textcolor><label>$LOCALIZE[41758]</label><align>left</align></control>
+<control type="label"><left>230</left><top>0</top><width>300</width><height>32</height><aligny>center</aligny><font>font10</font><textcolor>@@t_main@@</textcolor><label>$INFO[Window(playerprocessinfo).Property(DV.LinkFormat)]</label><align>right</align><scroll>false</scroll></control>
+<control type="image"><left>0</left><bottom>0</bottom><width>530</width><height>1</height><texture colordiffuse="@@bg_card@@">colors-white.png</texture><aspectratio>stretch</aspectratio></control>
+</control>
+<control type="group"><width>530</width><height>32</height><visible>[!String.IsEmpty(Window(playerprocessinfo).Property(DV.UsefulBits)) + !String.IsEqual(Window(playerprocessinfo).Property(DV.UsefulBits),N/A)]</visible>
+<control type="label"><left>0</left><top>0</top><width>230</width><height>32</height><aligny>center</aligny><font>font10</font><textcolor>@@t_label@@</textcolor><label>$LOCALIZE[41761]</label><align>left</align></control>
+<control type="label"><left>230</left><top>0</top><width>300</width><height>32</height><aligny>center</aligny><font>font10</font><textcolor>@@t_main@@</textcolor><label>$INFO[Window(playerprocessinfo).Property(DV.UsefulBits)]</label><align>right</align><scroll>false</scroll></control>
+<control type="image"><left>0</left><bottom>0</bottom><width>530</width><height>1</height><texture colordiffuse="@@bg_card@@">colors-white.png</texture><aspectratio>stretch</aspectratio></control>
+</control>
+<control type="group"><width>530</width><height>32</height><visible>[!String.IsEmpty(Window(playerprocessinfo).Property(DV.LinkColour)) + !String.IsEqual(Window(playerprocessinfo).Property(DV.LinkColour),N/A)]</visible>
+<control type="label"><left>0</left><top>0</top><width>230</width><height>32</height><aligny>center</aligny><font>font10</font><textcolor>@@t_label@@</textcolor><label>$LOCALIZE[41617]</label><align>left</align></control>
+<control type="label"><left>230</left><top>0</top><width>300</width><height>32</height><aligny>center</aligny><font>font10</font><textcolor>@@t_main@@</textcolor><label>$INFO[Window(playerprocessinfo).Property(DV.LinkColour)]</label><align>right</align><scroll>false</scroll></control>
+<control type="image"><left>0</left><bottom>0</bottom><width>530</width><height>1</height><texture colordiffuse="@@bg_card@@">colors-white.png</texture><aspectratio>stretch</aspectratio></control>
+</control>
+<control type="group"><width>530</width><height>32</height><visible>[!String.IsEmpty(Window(playerprocessinfo).Property(DV.LinkScanout)) + !String.IsEqual(Window(playerprocessinfo).Property(DV.LinkScanout),N/A)]</visible>
+<control type="label"><left>0</left><top>0</top><width>230</width><height>32</height><aligny>center</aligny><font>font10</font><textcolor>@@t_label@@</textcolor><label>$LOCALIZE[41705]</label><align>left</align></control>
+<control type="label"><left>230</left><top>0</top><width>300</width><height>32</height><aligny>center</aligny><font>font10</font><textcolor>@@t_main@@</textcolor><label>$INFO[Window(playerprocessinfo).Property(DV.LinkScanout)]</label><align>right</align><scroll>false</scroll></control>
+<control type="image"><left>0</left><bottom>0</bottom><width>530</width><height>1</height><texture colordiffuse="@@bg_card@@">colors-white.png</texture><aspectratio>stretch</aspectratio></control>
+</control>
+<control type="group"><width>530</width><height>32</height><visible>[!String.IsEmpty(Window(playerprocessinfo).Property(DV.View)) + !String.IsEqual(Window(playerprocessinfo).Property(DV.View),N/A)]</visible>
+<control type="label"><left>0</left><top>0</top><width>230</width><height>32</height><aligny>center</aligny><font>font10</font><textcolor>@@t_label@@</textcolor><label>$INFO[Window(playerprocessinfo).Property(DV.ViewCodec)]</label><align>left</align></control>
+<control type="label"><left>230</left><top>0</top><width>300</width><height>32</height><aligny>center</aligny><font>font10</font><textcolor>@@t_main@@</textcolor><label>$INFO[Window(playerprocessinfo).Property(DV.View)]</label><align>right</align><scroll>false</scroll></control>
 <control type="image"><left>0</left><bottom>0</bottom><width>530</width><height>1</height><texture colordiffuse="@@bg_card@@">colors-white.png</texture><aspectratio>stretch</aspectratio></control>
 </control>
 <control type="group"><width>530</width><height>32</height><visible>[!String.IsEmpty(Window(playerprocessinfo).Property(DV.GPURender)) + !String.IsEqual(Window(playerprocessinfo).Property(DV.GPURender),N/A)]</visible>

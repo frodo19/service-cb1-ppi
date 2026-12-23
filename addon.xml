@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="service.cb1.ppi" name="CB1 PlayerProcessInfo" version="2.8.12" provider-name="Frodo19">
+<addon id="service.cb1.ppi" name="CB1 PlayerProcessInfo" version="2.9.0" provider-name="Frodo19">
   <requires>
     <import addon="xbmc.python" version="3.0.0"/>
   </requires>
@@ -19,7 +19,8 @@
       <icon>icon.png</icon>
       <fanart>fanart.jpg</fanart>
     </assets>
-    <news>2.8.12: checked against the new CB1 build; the Playback modes window has the same frame as the panels (the frame settings apply to all panels, the frame opacity is on the Backgrounds page); "átlag" instead of "átl" in the Hungarian labels; no empty row under "Sent to TV" when there is no metadata level to show; the Mód row of the Video page only when it differs from the display; wider render engine value; "Alkalmazott mód" label; the selected tab / focus colour defaults to light blue.
+    <news>2.9.0: merged the new CB1 build (Video Analyzer): the "Videoelemző OK" hint and the analyzer strip have the look of the panel (own opacity setting on the Backgrounds page); the new Output rows (connection type, requested, active, useful bits, colour, scanout, left / right eye) are in the extended window too; one compact "Bővített" button in the Passthrough row of the CB1 panel (Up, then Up again opens the extended window, OK stays the Video Analyzer); in the extended window Up, Up on the title button goes back to the panel, and both ways of switching are faster (the panel is not closed and reopened).
+2.8.12: checked against the new CB1 build; the Playback modes window has the same frame as the panels (the frame settings apply to all panels, the frame opacity is on the Backgrounds page); "átlag" instead of "átl" in the Hungarian labels; no empty row under "Sent to TV" when there is no metadata level to show; the Mód row of the Video page only when it differs from the display; wider render engine value; "Alkalmazott mód" label; the selected tab / focus colour defaults to light blue.
 2.8.11: the CB1 version in the extended window comes from System.OSVersionInfo (as the skins read it); DV.Engine is only the fallback, as it is the engine version and does not always change with the release
 2.8.10: licence GPL-2.0-only; NOTICE and README credit LibreELEC Hades and the add-on this window is based on.
 -  the "Jel" label of the Dolby Vision page stays short (the value did not fit).

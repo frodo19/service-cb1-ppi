@@ -417,6 +417,15 @@ def compute():
         raw = cb('DV.' + name).strip()
         if raw:
             v['cb1.' + name] = yn.get(raw.lower(), raw)
+    # the Output section of the new build: what was asked for the HDMI link (same rule as the original panel)
+    if _known(cb('DV.HdmiFormat')):
+        req = '%s \u00b7 %s' % (cb('DV.HdmiFormat').strip(), cb('DV.Precision').strip())
+    elif cb('DV.LinkMinimum').strip().lower() == 'true':
+        req = '%s \u00b7 \u2265 %s' % (xbmc.getLocalizedString(40984), cb('DV.MinimumLinkBits').strip())
+    else:
+        req = cb('DV.LinkRequest').strip()
+    if _known(req):
+        v['cb1.LinkRequest'] = req
     si, sd = cb('DV.SignalIntent').strip(), cb('DV.SignalDisplay').strip()
     if si and si.lower() != 'n/a' and si.lower() != sd.lower():
         v['cb1.SignalIntent'] = si  # the original panel has the one row "Signal"; this one only when it differs

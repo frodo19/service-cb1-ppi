@@ -165,6 +165,10 @@ msgctxt "#32659"
 msgid "Playback modes panel – custom colour"
 msgstr ""
 
+msgctxt "#32672"
+msgid "Video analyzer opacity"
+msgstr ""
+
 msgctxt "#32660"
 msgid "Selected row – custom colour"
 msgstr ""

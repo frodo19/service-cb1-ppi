@@ -177,6 +177,8 @@ def _panel_open():
         if not xbmc.getCondVisibility('System.AddonIsEnabled(service.cb1.ppi)'):
             return False
         _home().setProperty('cb1.silent', '1')
+        if xbmc.getCondVisibility('Window.IsActive(playerprocessinfo)'):
+            return True  # the panel is already open (the button of the panel): its values are fresh, no waiting
         xbmc.executebuiltin('ActivateWindow(playerprocessinfo)')
         xbmc.sleep(700)
         return True
@@ -223,15 +225,23 @@ def show(path):
         w.doModal()
     finally:
         CURRENT = None
-        if panel:
-            _panel_close()
-        if _home().getProperty(TOORIG):
-            # the title button: the panel of the build opens again, and it is the one that opens next time too
+        toorig = bool(_home().getProperty(TOORIG))
+        if toorig and panel and xbmc.getCondVisibility('Window.IsActive(playerprocessinfo)'):
+            # back to the panel of the build: it is still open under the window, it only has to be shown (no close and reopen)
             _home().clearProperty(TOORIG)
             lib.panel_set('orig')
-            xbmc.sleep(200)
-            xbmc.executebuiltin('ActivateWindow(playerprocessinfo)')
-        elif _home().getProperty(KEEP):
+            _home().clearProperty('cb1.silent')
+            xbmc.executebuiltin('SetFocus(9710)')
+        else:
+            if panel:
+                _panel_close()
+            if toorig:
+                # the title button: the panel of the build opens again, and it is the one that opens next time too
+                _home().clearProperty(TOORIG)
+                lib.panel_set('orig')
+                xbmc.sleep(200)
+                xbmc.executebuiltin('ActivateWindow(playerprocessinfo)')
+        if not toorig and _home().getProperty(KEEP):
             # the CB1 playback modes menu (DV conversion, upscaler) opens over the video
             _home().clearProperty(KEEP)
             xbmc.sleep(200)
