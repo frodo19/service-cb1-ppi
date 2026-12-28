@@ -169,6 +169,10 @@ msgctxt "#32672"
 msgid "Video analyzer opacity"
 msgstr "Videoelemző átlátszatlansága"
 
+msgctxt "#32673"
+msgid "Video and audio bitrate graphs (the Video analyzer and the Extended button move to the bottom strip)"
+msgstr "Videó és hang bitráta grafikon (a Videoelemző és a Bővített gomb az alsó sávba kerül)"
+
 msgctxt "#32660"
 msgid "Selected row – custom colour"
 msgstr "Kijelölt sor – egyéni szín"

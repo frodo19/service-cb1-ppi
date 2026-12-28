@@ -34,9 +34,9 @@ BACKGROUNDS = {
 # Panel texts taken from the add-on's own wording when the add-on language is Hungarian
 # (the build ships its own Hungarian; Felskalazas, Lejatszasi lanc and Kreativ trimmek were taken over by it
 # in R2.1.0, so only these two still differ from the build; 49716 is the add-on's own CPU row label)
-HU_PANEL = {41613: 'Pufferek Kép / Hang', 41618: 'Adatfolyam / kép / revízió', 41631: 'Kimeneti felbontás', 41708: 'Jeltovábbítás', 49716: 'CPU-használat',
+HU_PANEL = {49731: 'Videobitráta', 49732: 'átlag', 49733: 'Hangbitráta', 41613: 'Pufferek Kép / Hang', 41618: 'Adatfolyam / kép / revízió', 41631: 'Kimeneti felbontás', 41708: 'Jeltovábbítás', 49716: 'CPU-használat',
             41608: 'AI előtt min/max/átlag', 41622: 'DV L1 min/max/átlag', 41623: 'DV L3 min/max/átlag', 41656: 'L1 PQ max/átlag', 41657: 'L1 PQ min/max/átlag', 41658: 'L1 nit max/átlag', 41659: 'L1 nit min/max/átlag', 41665: 'L3 eltolás max/átlag', 41666: 'L3 eltolás min/max/átlag', 41693: 'Kimenet L1 min/max/átlag'}
-PANEL_EN = {49716: 'CPU'}
+PANEL_EN = {49716: 'CPU', 49731: 'Video bitrate', 49732: 'avg', 49733: 'Audio bitrate'}
 
 
 def log(msg, level=xbmc.LOGINFO):
@@ -100,6 +100,21 @@ def colour_map():
                          round(max(0, min(100, p)) * 255 / 100))
     for token, default in TEXT_EXTRA.items():
         m[token] = _argb(_pick(token, default))
+    # the bitrate graphs: on, the Video Analyzer and the Extended button sit in the bottom strip (its meters are
+    # pulled together to make room); off, everything is where it always was
+    on = ADDON.getSetting('graphs') != 'false'
+    m['top_on'], m['bot_on'] = ('false', 'true') if on else ('true', 'false')
+    m['rg'] = '282' if on else '0'
+    m['meters_left'] = '72' if on else '96'
+    m['mw'] = '292'
+    m['card_x'] = '66' if on else '72'   # the strip is 6 wider each side with the graphs: the items start at its old edge
+    m['mlh'] = '84'   # height of the strip's list: the lowered values must not be clipped
+    m['vtop'], m['btop'] = '35', '51'   # values and bars sit low in the (taller) strip, graphs on or off
+    m['mw_drop'], m['mwl_drop'] = ('208', '184') if on else ('292', '268')
+    m['mw_temp'], m['mwl_temp'] = ('150', '126') if on else ('292', '268')
+    for b, spare_top, spare_bot in (('9700', '9790', '9792'), ('9701', '9791', '9793')):
+        # one of the two buttons is hidden: it gets another id so the focus can never land on it
+        m['b%s_top' % b], m['b%s_bot' % b] = (spare_top, b) if on else (b, spare_bot)
     return m
 
 

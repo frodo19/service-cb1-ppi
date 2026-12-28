@@ -1,5 +1,5 @@
-import glob, math, os, re, subprocess, xbmc, xbmcaddon, xbmcgui, xbmcvfs
-import lib, web, media
+import glob, math, os, re, subprocess, time, xbmc, xbmcaddon, xbmcgui, xbmcvfs
+import lib, web, media, bitrate
 
 ADDON = xbmcaddon.Addon()
 SRC = os.path.join(lib.ROOT, 'media')
@@ -178,11 +178,79 @@ class Ply(xbmc.Player):
             xbmcgui.Window(10000).clearProperty('cb1.silent')
 
 
+MARK = '/run/service.cb1.ppi.bound'  # written by bin/cb1ppi-mount when it has bound the files
+
+
+def bound_before_kodi():
+    """True when the boot unit bound the files before this Kodi process started (the panel then already uses them)."""
+    try:
+        with open('/proc/uptime') as f:
+            up = float(f.read().split()[0])
+        with open('/proc/self/stat') as f:
+            start = float(f.read().rsplit(')', 1)[1].split()[19]) / os.sysconf('SC_CLK_TCK')
+        return time.time() - os.stat(MARK).st_mtime > up - start
+    except Exception as e:
+        log('boot unit check failed: %s' % e, xbmc.LOGWARNING)
+        return False
+
+
+PANEL_LOADED = b'Loading skin file: special://xbmc/media/cb1/DialogPlayerProcessInfo.xml'
+
+
+def reload_panel():
+    """Newer builds load the panel window at GUI init, before this service binds. Reload the skin so our files
+    are used, and check in kodi.log that the window was really loaded again (early requests may be dropped)."""
+    path = xbmcvfs.translatePath('special://logpath/kodi.log')
+    mon = xbmc.Monitor()
+    if mon.waitForAbort(1.5):
+        return
+    for attempt in range(1, 7):
+        try:
+            pos = os.path.getsize(path)
+        except Exception:
+            pos = None
+        log('reloading skin after bind (try %d)' % attempt)
+        xbmc.executebuiltin('ReloadSkin()')
+        if pos is None:
+            return
+        for _ in range(10):
+            if mon.waitForAbort(1.0):
+                return
+            try:
+                with open(path, 'rb') as f:
+                    f.seek(pos)
+                    if PANEL_LOADED in f.read():
+                        log('panel reloaded on try %d' % attempt)
+                        return
+            except Exception:
+                pass
+        if xbmc.Player().isPlaying():
+            return
+    log('panel reload not confirmed', xbmc.LOGWARNING)
+
+
+def _outsum():
+    import hashlib
+    h = hashlib.md5()
+    try:
+        for n in sorted(os.listdir(lib.OUT)):
+            with open(os.path.join(lib.OUT, n), 'rb') as f:
+                h.update(n.encode() + f.read())
+    except Exception:
+        pass
+    return h.hexdigest()
+
+
 def main():
     xbmcgui.Window(10000).setProperty('cb1.panel', lib.panel_get())  # the panel that opens: the last one used
+    before = _outsum()
     lib.generate()
+    changed = _outsum() != before  # e.g. the language was changed: the window Kodi loaded at start has the old texts
     bound = []
-    if os.path.isdir(DST):
+    early = os.path.exists(MARK)
+    if early:
+        log('files already bound by the boot unit')
+    elif os.path.isdir(DST):
         for name in sorted(os.listdir(SRC)):
             dst = os.path.join(DST, name)
             if not os.path.exists(dst):
@@ -192,16 +260,23 @@ def main():
                 bound.append(dst)
     else:
         log('%s missing, skipped' % DST, xbmc.LOGWARNING)
+    if changed and early:
+        log('panel files changed since the last run, reloading the panel')
+    if (bound or changed or (early and not bound_before_kodi())) and not xbmc.Player().isPlaying():
+        reload_panel()
     ply = Ply()  # noqa: F841 (must be kept alive)
     WEB.apply()
     mon = Mon()
     home = xbmcgui.Window(10000)
+    rate = bitrate.Bitrate()
     while not mon.waitForAbort(1.0):
         try:
             publish_cpu(home)
             publish_clocks(home)
+            rate.tick(home)
         except Exception as e:
             log('cpu property error: %s' % e, xbmc.LOGWARNING)
+    rate.clear(home)
     for k in ('cb1.cores', 'cb1.coresc', 'cb1.cpu', 'cb1.gpumhz', 'cb1.cpumhz', 'cb1.memmb'):
         home.clearProperty(k)
     WEB.stop()

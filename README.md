@@ -17,6 +17,10 @@ read-mostly web server for a compatible mobile app. English and Hungarian (Magya
 - After editing a template: Settings → Advanced → "Regenerate panel now".
 - **LibreELEC x86 with the CroqueMr Dolby Vision build only** (CB1-R2.1.0 or newer: the panel texts need the build's language strings) (Kodi runs as root; needs the `cb1` panel and the `DV.*` window properties).
 
+## Install / update
+- The add-on installs a small systemd unit (`service.cb1.ppi.service`) that binds the panel files **before Kodi starts**, because the CB1 core loads the panel at GUI init.
+- After the **first install or update**: wait about half a minute (the add-on generates its files), then **reboot** the box. From then on the unit runs at every boot.
+
 ## Two panels
 - The original CB1 panel (restyled, see above) and the **extended info window** live in the same add-on.
 - Switch between them with **Up**, then **OK**. The panel you used last opens next time.
@@ -28,7 +32,7 @@ read-mostly web server for a compatible mobile app. English and Hungarian (Magya
 - **Backgrounds:** main panel, bottom (meter) card, playback modes panel: colour + opacity; Video Analyzer strip: opacity (the colour of the main panel); selected row colour.
 - Every colour list shows a dot in the option's own colour, so you can see the result before choosing.
 - **Text colours:** main, values, labels, accent (green), warning (yellow), plus separate colours for column titles, column headers, section titles and values.
-- **Advanced:** language of the mobile-app labels and, in Hungarian, three panel texts (Automatic / English / Magyar), custom hex colours (RRGGBB or AARRGGBB), skin reload, regenerate, DV data refresh at playback start.
+- **Advanced:** switch for the video / audio bitrate graphs (on by default; off keeps the previous layout of the bottom strip), language of the mobile-app labels and, in Hungarian, three panel texts (Automatic / English / Magyar), custom hex colours (RRGGBB or AARRGGBB), skin reload, regenerate, DV data refresh at playback start.
 - **Mobile app:** optional web server (off by default), port, access token, control/library switch, optional MDBList API key.
 
 ## Info labels for skins

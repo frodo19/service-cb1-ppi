@@ -1,0 +1,14 @@
+[Unit]
+Description=CB1 PlayerProcessInfo: bind the panel files before Kodi starts
+After=local-fs.target
+Before=kodi.service
+RequiresMountsFor=/storage
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh /storage/.kodi/addons/service.cb1.ppi/bin/cb1ppi-mount start
+ExecStop=/bin/sh /storage/.kodi/addons/service.cb1.ppi/bin/cb1ppi-mount stop
+
+[Install]
+WantedBy=kodi.service

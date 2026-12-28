@@ -108,7 +108,7 @@
   <include name="DVColumnHeading">
     <param name="left"/><param name="title"/><param name="primary"/><param name="secondary"/>
     <param name="primaryCaption" default=""/><param name="secondaryCaption" default=""/>
-    <param name="showCaptions" default="false"/><param name="valueLeft" default="0"/><param name="valueAlign" default="left"/><param name="secondaryColor" default="@@tx_head2@@"/>
+    <param name="rightGap" default="0"/><param name="showCaptions" default="false"/><param name="valueLeft" default="0"/><param name="valueAlign" default="left"/><param name="secondaryColor" default="@@tx_head2@@"/>
     <definition>
       <control type="group"><left>$PARAM[left]</left><top>28</top><width>548</width><height>112</height>
         <control type="label"><height>44</height><aligny>center</aligny>
@@ -119,7 +119,7 @@
           <font>CB1.InfoLead</font><fitfont>CB1.InfoLeadCompact</fitfont><textcolor>@@tx_head2@@</textcolor><label>$PARAM[primaryCaption]</label>
           <wrapmultiline>false</wrapmultiline><scroll>false</scroll>
         </control>
-        <control type="label"><left>$PARAM[valueLeft]</left><right>0</right><top>46</top><height>30</height><align>$PARAM[valueAlign]</align>
+        <control type="label"><left>$PARAM[valueLeft]</left><right>$PARAM[rightGap]</right><top>46</top><height>30</height><align>$PARAM[valueAlign]</align>
           <font>CB1.InfoLead</font><fitfont>CB1.InfoLeadCompact</fitfont><textcolor>@@tx_head1@@</textcolor><label>$PARAM[primary]</label>
           <wrapmultiline>false</wrapmultiline><scroll>false</scroll>
         </control>
@@ -128,7 +128,7 @@
           <aligny>center</aligny><font>CB1.InfoLeadCompact</font><fitfont>CB1.InfoBodyCompact</fitfont><textcolor>@@tx_head2@@</textcolor><label>$PARAM[secondaryCaption]</label>
           <wrapmultiline>false</wrapmultiline><scroll>false</scroll>
         </control>
-        <control type="label"><left>$PARAM[valueLeft]</left><right>0</right><top>76</top><height>30</height><align>$PARAM[valueAlign]</align>
+        <control type="label"><left>$PARAM[valueLeft]</left><right>$PARAM[rightGap]</right><top>76</top><height>30</height><align>$PARAM[valueAlign]</align>
           <font>CB1.InfoLead</font><fitfont>CB1.InfoLeadCompact</fitfont><textcolor>$PARAM[secondaryColor]</textcolor><label>$PARAM[secondary]</label>
           <wrapmultiline>false</wrapmultiline><scroll>false</scroll>
         </control>
@@ -140,32 +140,32 @@
   </include>
   <!-- Meters: one caption, its value and, for percentages, a bar. -->
   <include name="DVMeterText">
-    <param name="label"/><param name="value"/><param name="visible" default="true"/>
+    <param name="label"/><param name="value"/><param name="visible" default="true"/><param name="w" default="292"/><param name="lw" default="268"/><param name="vt" default="@@vtop@@"/>
     <definition>
-      <control type="group"><width>292</width><height>58</height><visible>$PARAM[visible]</visible>
-        <control type="label"><width>268</width><height>20</height><aligny>center</aligny>
+      <control type="group"><width>$PARAM[w]</width><height>58</height><visible>$PARAM[visible]</visible>
+        <control type="label"><width>$PARAM[lw]</width><height>20</height><aligny>center</aligny>
           <font>CB1.InfoCaption</font><fitfont>CB1.InfoCaptionCompact</fitfont><textcolor>@@c_FF7D8A90@@</textcolor><label>$PARAM[label]</label>
         </control>
-        <control type="label"><top>22</top><width>268</width><height>36</height><aligny>center</aligny>
+        <control type="label"><top>$PARAM[vt]</top><width>$PARAM[lw]</width><height>36</height><aligny>center</aligny>
           <font>CB1.InfoMetric</font><fitfont>CB1.InfoLead</fitfont><textcolor>@@c_FFF2F5F6@@</textcolor><label>$PARAM[value]</label><wrapmultiline>false</wrapmultiline><scroll>false</scroll>
         </control>
       </control>
     </definition>
   </include>
   <include name="DVMeterBar">
-    <param name="label"/><param name="value"/><param name="id" default=""/><param name="info" default=""/><param name="color" default="@@c_FFC6CED2@@"/><param name="visible" default="true"/><param name="clock" default=""/>
+    <param name="label"/><param name="value"/><param name="id" default=""/><param name="info" default=""/><param name="color" default="@@c_FFC6CED2@@"/><param name="visible" default="true"/><param name="clock" default=""/><param name="w" default="292"/><param name="vt" default="@@vtop@@"/><param name="bt" default="@@btop@@"/>
     <definition>
-      <control type="group"><width>292</width><height>58</height><visible>$PARAM[visible]</visible>
+      <control type="group"><width>$PARAM[w]</width><height>58</height><visible>$PARAM[visible]</visible>
         <control type="label"><width>268</width><height>20</height><aligny>center</aligny>
           <font>CB1.InfoCaption</font><fitfont>CB1.InfoCaptionCompact</fitfont><textcolor>@@c_FF7D8A90@@</textcolor><label>$PARAM[label]</label>
         </control>
         <control type="label"><left>104</left><width>156</width><height>20</height><aligny>center</aligny><align>right</align>
           <font>CB1.InfoBodyCompact</font><fitfont>CB1.InfoBodyCompact</fitfont><textcolor>FFFFFFFF</textcolor><label>$PARAM[clock]</label><wrapmultiline>false</wrapmultiline><scroll>false</scroll>
         </control>
-        <control type="label"><top>22</top><width>100</width><height>36</height><aligny>center</aligny>
+        <control type="label"><top>$PARAM[vt]</top><width>100</width><height>36</height><aligny>center</aligny>
           <font>CB1.InfoMetric</font><textcolor>@@c_FFF2F5F6@@</textcolor><label>$PARAM[value]</label><wrapmultiline>false</wrapmultiline><scroll>false</scroll>
         </control>
-        <control type="progress" id="$PARAM[id]"><left>104</left><top>38</top><width>156</width><height>4</height><info>$PARAM[info]</info>
+        <control type="progress" id="$PARAM[id]"><left>104</left><top>$PARAM[bt]</top><width>156</width><height>4</height><info>$PARAM[info]</info>
           <texturebg border="2,0,2,0" colordiffuse="FF353B3F">special://xbmc/media/cb1-bar.png</texturebg>
           <lefttexture/><midtexture border="2,0,2,0" colordiffuse="$PARAM[color]">special://xbmc/media/cb1-bar.png</midtexture><righttexture/><overlaytexture/>
         </control>
@@ -175,17 +175,17 @@
   <!-- Drawn after the panel in screen coordinates: the C++ keeps the panel's bottom edge at
        1056, so the strip stays in its footer, above the space DVColumnEnd reserves. -->
   <include name="DVMeters"><param name="gauge"/><param name="memory"/><definition>
-      <control type="image"><left>72</left><top>942</top><right>72</right><height>82</height>
+      <control type="image"><left>@@card_x@@</left><top>942</top><right>@@card_x@@</right><height>90</height>
         <texture border="16" colordiffuse="@@bg_card@@">special://xbmc/media/cb1-card.png</texture>
       </control>
-      <control type="grouplist"><left>96</left><top>954</top><right>72</right><height>58</height><orientation>horizontal</orientation><itemgap>0</itemgap>
-        <include content="DVMeterBar"><param name="label" value="$LOCALIZE[43876]"/><param name="value" value="$INFO[Window(playerprocessinfo).Property(DV.GPURender)]"/><param name="id" value="$PARAM[gauge]"/><param name="color" value="$VAR[DVRenderMeterColor]"/><param name="clock" value="$INFO[Window(Home).Property(cb1.gpumhz)]"/><param name="visible" value="String.IsEqual(Window(playerprocessinfo).Property(DV.GPUAvailable),true)"/></include>
+      <control type="grouplist"><left>@@meters_left@@</left><top>954</top><right>72</right><height>@@mlh@@</height><orientation>horizontal</orientation><itemgap>0</itemgap>
+        <include content="DVMeterBar"><param name="w" value="@@mw@@"/><param name="label" value="$LOCALIZE[43876]"/><param name="value" value="$INFO[Window(playerprocessinfo).Property(DV.GPURender)]"/><param name="id" value="$PARAM[gauge]"/><param name="color" value="$VAR[DVRenderMeterColor]"/><param name="clock" value="$INFO[Window(Home).Property(cb1.gpumhz)]"/><param name="visible" value="String.IsEqual(Window(playerprocessinfo).Property(DV.GPUAvailable),true)"/></include>
         <include content="DVMeterText"><param name="label" value="$LOCALIZE[43876]"/><param name="value" value="$LOCALIZE[10005]"/><param name="visible" value="!String.IsEqual(Window(playerprocessinfo).Property(DV.GPUAvailable),true)"/></include>
-        <include content="DVMeterBar"><param name="label" value="$LOCALIZE[49716]"/><param name="value" value="$INFO[Window(playerprocessinfo).Property(DV.CPU)]"/><param name="info" value="System.CPUUsage"/><param name="clock" value="$INFO[Window(Home).Property(cb1.cpumhz)]"/><param name="visible" value="!String.IsEmpty(Window(playerprocessinfo).Property(DV.CPU)) + !String.IsEqual(Window(playerprocessinfo).Property(DV.CPU),N/A)"/></include>
-        <include content="DVMeterBar"><param name="label" value="$LOCALIZE[41680]"/><param name="value" value="$INFO[Window(playerprocessinfo).Property(DV.Memory)]"/><param name="id" value="$PARAM[memory]"/><param name="clock" value="$INFO[Window(Home).Property(cb1.memmb)]"/><param name="visible" value="!String.IsEmpty(Window(playerprocessinfo).Property(DV.Memory)) + !String.IsEqual(Window(playerprocessinfo).Property(DV.Memory),N/A)"/></include>
-        <include content="DVMeterBar"><param name="label" value="$LOCALIZE[41696]"/><param name="value" value="$INFO[Player.CacheLevel] %"/><param name="info" value="Player.CacheLevel"/></include>
-        <include content="DVMeterText"><param name="label" value="$LOCALIZE[41633]"/><param name="value" value="$VAR[DVDroppedSkipped]"/><param name="visible" value="!String.IsEmpty(Window(playerprocessinfo).Property(DV.DroppedSkipped)) + !String.IsEqual(Window(playerprocessinfo).Property(DV.DroppedSkipped),N/A)"/></include>
-        <include content="DVMeterText"><param name="label" value="$LOCALIZE[41716]"/><param name="value" value="$INFO[System.CPUTemperature]"/><param name="visible" value="!String.IsEmpty(System.CPUTemperature) + !String.IsEqual(System.CPUTemperature,$LOCALIZE[10005])"/></include>
+        <include content="DVMeterBar"><param name="w" value="@@mw@@"/><param name="label" value="$LOCALIZE[49716]"/><param name="value" value="$INFO[Window(playerprocessinfo).Property(DV.CPU)]"/><param name="info" value="System.CPUUsage"/><param name="clock" value="$INFO[Window(Home).Property(cb1.cpumhz)]"/><param name="visible" value="!String.IsEmpty(Window(playerprocessinfo).Property(DV.CPU)) + !String.IsEqual(Window(playerprocessinfo).Property(DV.CPU),N/A)"/></include>
+        <include content="DVMeterBar"><param name="w" value="@@mw@@"/><param name="label" value="$LOCALIZE[41680]"/><param name="value" value="$INFO[Window(playerprocessinfo).Property(DV.Memory)]"/><param name="id" value="$PARAM[memory]"/><param name="clock" value="$INFO[Window(Home).Property(cb1.memmb)]"/><param name="visible" value="!String.IsEmpty(Window(playerprocessinfo).Property(DV.Memory)) + !String.IsEqual(Window(playerprocessinfo).Property(DV.Memory),N/A)"/></include>
+        <include content="DVMeterBar"><param name="w" value="@@mw@@"/><param name="label" value="$LOCALIZE[41696]"/><param name="value" value="$INFO[Player.CacheLevel] %"/><param name="info" value="Player.CacheLevel"/></include>
+        <include content="DVMeterText"><param name="w" value="@@mw_drop@@"/><param name="lw" value="@@mwl_drop@@"/><param name="label" value="$LOCALIZE[41633]"/><param name="value" value="$VAR[DVDroppedSkipped]"/><param name="visible" value="!String.IsEmpty(Window(playerprocessinfo).Property(DV.DroppedSkipped)) + !String.IsEqual(Window(playerprocessinfo).Property(DV.DroppedSkipped),N/A)"/></include>
+        <include content="DVMeterText"><param name="w" value="@@mw_temp@@"/><param name="lw" value="@@mwl_temp@@"/><param name="label" value="$LOCALIZE[41716]"/><param name="value" value="$INFO[System.CPUTemperature]"/><param name="visible" value="!String.IsEmpty(System.CPUTemperature) + !String.IsEqual(System.CPUTemperature,$LOCALIZE[10005])"/></include>
       </control>
     </definition></include>
   <!-- Fixed single-line values retain the PR row pitch without scrolling or wrapping. -->
@@ -276,7 +276,7 @@
       <include content="DVSection"><param name="label" value="$LOCALIZE[41606]"/><param name="visible" value="Integer.IsGreater(VideoPlayer.AudioStreamCount,0)"/></include>
       <include content="DVInfoRow"><param name="label" value="$LOCALIZE[41639]"/><param name="value" value="$VAR[DVAudioFormat]"/><param name="visible" value="!String.IsEmpty(Player.Process(audiosourcechannels)) | !String.IsEmpty(Player.Process(audiosourceformat))"/></include>
       <include content="DVInfoRow"><param name="label" value="$INFO[Player.Process(audiobedobjectslabel)]"/><param name="value" value="$INFO[Player.Process(audiobedobjects)]"/><param name="visible" value="!String.IsEmpty(Player.Process(audiobedobjects))"/></include>
-      <include content="DVInfoRow"><param name="label" value="Dialnorm"/><param name="value" value="$INFO[Player.Process(audiodialnorm)]"/><param name="visible" value="!String.IsEmpty(Player.Process(audiodialnorm))"/></include>
+      <include content="DVInfoRow"><param name="label" value="Dialnorm"/><param name="value" value="$INFO[Player.Process(audiodialnorminfo)]"/><param name="visible" value="!String.IsEmpty(Player.Process(audiodialnorminfo))"/></include>
       <include content="DVInfoRow"><param name="label" value="$LOCALIZE[41611]"/><param name="value" value="$INFO[Player.Process(audiosourcebitrate)]"/><param name="visible" value="!String.IsEmpty(Player.Process(audiosourcebitrate))"/></include>
     </definition></include>
   <include name="DVInputDolbyVisionFields"><definition>
@@ -378,10 +378,10 @@
       <include content="DVInfoRow"><param name="label" value="$LOCALIZE[41708]"/><param name="value" value="$INFO[Window(playerprocessinfo).Property(DV.SignalDisplay)]"/><param name="visible" value="String.IsEqual(Window(playerprocessinfo).Property(DV.Tunnel),true)"/></include>
       <include content="DVInfoRow"><param name="label" value="$LOCALIZE[41705]"/><param name="value" value="$INFO[Window(playerprocessinfo).Property(DV.LinkScanout)]"/><param name="visible" value="!String.IsEmpty(Window(playerprocessinfo).Property(DV.LinkScanout))"/></include>
       <include>DVModeChangeFields</include>
-      <include content="DVSection"><param name="label" value="$LOCALIZE[41707]"/><param name="visible" value="!String.IsEmpty(Window(playerprocessinfo).Property(DV.TransmittedBlocks)) | !String.IsEmpty(Window(playerprocessinfo).Property(DV.OutputL1)) + !String.IsEqual(Window(playerprocessinfo).Property(DV.OutputL1),N/A)"/></include>
+      <include content="DVSection"><param name="label" value="$LOCALIZE[41681]"/><param name="visible" value="!String.IsEmpty(Window(playerprocessinfo).Property(DV.TransmittedBlocks)) | !String.IsEmpty(Window(playerprocessinfo).Property(DV.OutputL1)) + !String.IsEqual(Window(playerprocessinfo).Property(DV.OutputL1),N/A)"/></include>
       <include content="DVBlockChips"><param name="list" value="DV.TransmittedBlocks"/></include>
-      <include content="DVInfoRow"><param name="label" value="$LOCALIZE[41673]"/><param name="value" value="$LOCALIZE[41604]"/><param name="visible" value="String.Contains(Window(playerprocessinfo).Property(DV.TransmittedBlocks),authored)"/></include>
-      <include content="DVInfoRow"><param name="label" value="$LOCALIZE[41693]"/><param name="value" value="$INFO[Window(playerprocessinfo).Property(DV.OutputL1)]"/><param name="visible" value="!String.IsEmpty(Window(playerprocessinfo).Property(DV.OutputL1)) + !String.IsEqual(Window(playerprocessinfo).Property(DV.OutputL1),N/A)"/></include>
+      <include content="DVInfoRow"><param name="label" value="$LOCALIZE[41657]"/><param name="value" value="$INFO[Window(playerprocessinfo).Property(DV.OutputL1)]"/><param name="visible" value="!String.IsEmpty(Window(playerprocessinfo).Property(DV.OutputL1)) + !String.IsEqual(Window(playerprocessinfo).Property(DV.OutputL1),N/A)"/></include>
+      <include content="DVInfoRow"><param name="label" value="$LOCALIZE[41659]"/><param name="value" value="$INFO[Window(playerprocessinfo).Property(DV.OutputL1Nits)]"/><param name="visible" value="!String.IsEmpty(Window(playerprocessinfo).Property(DV.OutputL1Nits)) + !String.IsEqual(Window(playerprocessinfo).Property(DV.OutputL1Nits),N/A)"/></include>
       <include content="DVInfoRow"><param name="label" value="$LOCALIZE[41662]"/><param name="value" value="$INFO[Window(playerprocessinfo).Property(DV.OutputL2Targets)]"/><param name="visible" value="!String.IsEmpty(Window(playerprocessinfo).Property(DV.OutputL2Targets))"/></include>
       <include content="DVInfoRow"><param name="label" value="$LOCALIZE[41670]"/><param name="value" value="$INFO[Window(playerprocessinfo).Property(DV.OutputL8Targets)]"/><param name="visible" value="!String.IsEmpty(Window(playerprocessinfo).Property(DV.OutputL8Targets))"/></include>
       <include content="DVSection"><param name="label" value="$LOCALIZE[41606]"/><param name="visible" value="!String.IsEmpty(Player.Process(audiooutputtransport))"/></include>
@@ -401,9 +401,41 @@
   <include name="DVColumnEnd"><definition>
       <control type="group"><height>130</height></control>
     </definition></include>
-  <include name="DVAnalyzerHint">
+  <include name="DVBitrate">
+    <param name="left"/><param name="tag"/><param name="title"/>
+    <definition>
     <control type="group">
-      <left>1464</left><top>28</top><width>352</width><height>44</height>
+      <left>$PARAM[left]</left><top>34</top><width>276</width><height>96</height>
+      <visible>!String.IsEmpty(Window(Home).Property(cb1.$PARAM[tag]))</visible>
+      <control type="image"><left>137</left><top>18</top><width>133</width><height>72</height>
+        <texture>$INFO[Window(Home).Property(cb1.$PARAM[tag]img)]</texture><aspectratio>stretch</aspectratio>
+      </control>
+      <control type="label"><left>15</left><top>15</top><width>140</width><height>20</height><aligny>center</aligny>
+        <font>CB1.InfoBodyCompact</font><textcolor>@@tx_section@@</textcolor><label>$PARAM[title]</label>
+        <wrapmultiline>false</wrapmultiline><scroll>false</scroll>
+      </control>
+      <control type="grouplist"><left>15</left><top>34</top><width>120</width><height>44</height><orientation>horizontal</orientation><itemgap>5</itemgap>
+        <control type="label"><width max="92">auto</width><height>44</height><aligny>center</aligny>
+          <font>CB1.InfoMetric</font><textcolor>@@c_FF65E18D@@</textcolor><label>$INFO[Window(Home).Property(cb1.$PARAM[tag])]</label>
+          <wrapmultiline>false</wrapmultiline><scroll>false</scroll>
+        </control>
+        <control type="label"><width max="60">auto</width><height>44</height><aligny>center</aligny>
+          <font>CB1.InfoBodyCompact</font><textcolor>@@tx_head2@@</textcolor><label>$INFO[Window(Home).Property(cb1.$PARAM[tag]unit)]</label>
+          <wrapmultiline>false</wrapmultiline><scroll>false</scroll>
+        </control>
+      </control>
+      <control type="label"><left>15</left><top>75</top><width>140</width><height>20</height><aligny>center</aligny>
+        <font>CB1.InfoBodyCompact</font><textcolor>@@tx_head2@@</textcolor><label>$LOCALIZE[49732] $INFO[Window(Home).Property(cb1.$PARAM[tag]avg)]</label>
+        <wrapmultiline>false</wrapmultiline><scroll>false</scroll>
+      </control>
+    </control>
+    </definition>
+  </include>
+  <include name="DVAnalyzerHint">
+    <param name="left" default="1464"/><param name="top" default="28"/><param name="visible" default="true"/><param name="cl" default="304"/><param name="cw" default="48"/><param name="ct" default="6"/><param name="ch" default="32"/><param name="il" default="305"/><param name="iw" default="46"/><param name="it" default="7"/><param name="ih" default="30"/>
+    <definition>
+    <control type="group"><visible>$PARAM[visible]</visible>
+      <left>$PARAM[left]</left><top>$PARAM[top]</top><width>352</width><height>44</height>
       <control type="grouplist">
         <width>292</width><height>44</height><orientation>horizontal</orientation><align>right</align><itemgap>12</itemgap>
         <control type="group"><width>36</width><height>44</height>
@@ -431,36 +463,26 @@
         </control>
       </control>
       <control type="image">
-        <left>304</left><top>6</top><width>48</width><height>32</height>
+        <left>$PARAM[cl]</left><top>$PARAM[ct]</top><width>$PARAM[cw]</width><height>$PARAM[ch]</height>
         <texture border="6" colordiffuse="@@c_FF8C989E@@">special://xbmc/media/cb1-chip.png</texture>
       </control>
       <control type="image">
-        <left>305</left><top>7</top><width>46</width><height>30</height>
+        <left>$PARAM[il]</left><top>$PARAM[it]</top><width>$PARAM[iw]</width><height>$PARAM[ih]</height>
         <texture border="6" colordiffuse="FF12191D">special://xbmc/media/cb1-chip.png</texture>
       </control>
       <control type="label">
-        <left>304</left><width>48</width><height>44</height><align>center</align><aligny>center</aligny>
+        <left>$PARAM[cl]</left><width>$PARAM[cw]</width><height>44</height><align>center</align><aligny>center</aligny>
         <font>CB1.InfoLeadCompact</font><textcolor>@@c_FFF2F5F6@@</textcolor><label>OK</label>
       </control>
     </control>
+    </definition>
   </include>
-  <include name="DVProcessLayout"><param name="btn"/><param name="height"/><param name="background"/><param name="panel"/><param name="surface"/><param name="col1"/><param name="col2"/><param name="col3"/><param name="dv"/><param name="gauge"/><param name="memory"/><definition>
-      <control type="group" id="$PARAM[panel]">
-        <left>32</left><right>32</right><bottom>24</bottom><height>$PARAM[height]</height>
-        <control type="image" id="$PARAM[surface]"><left>-2</left><top>-20</top><width>1860</width><height>$PARAM[background]</height>
-          <texture border="24">@@panel_tex@@</texture>
-        </control>
-        <include content="DVColumnHeading"><param name="left" value="40"/><param name="title" value="$LOCALIZE[41654]"/><param name="primary" value="$VAR[DVSourceFormat]"/><param name="secondary" value="$VAR[DVInputAudio]"/></include>
-        <include content="DVColumnHeading">
-          <param name="left" value="654"/><param name="title" value="$LOCALIZE[41697]"/>
-          <param name="primary" value="$VAR[DVPanelMode]"/><param name="primaryCaption" value="$LOCALIZE[42608]"/>
-          <param name="secondary" value="$VAR[DVPanelProfile]"/><param name="secondaryCaption" value="$LOCALIZE[43875]"/>
-          <param name="showCaptions" value="true"/><param name="valueLeft" value="170"/><param name="valueAlign" value="right"/><param name="secondaryColor" value="@@c_FFEEF2F3@@"/>
-        </include>
-        <include content="DVColumnHeading"><param name="left" value="1268"/><param name="title" value="$LOCALIZE[40879]"/><param name="primary" value="$VAR[DVOutputFormat]"/><param name="secondary" value="$VAR[DVOutputAudio]"/></include>
-        <include>DVAnalyzerHint</include>
-        <control type="group"><left>1464</left><top>100</top><width>352</width><height>36</height>
-          <control type="button" id="$PARAM[btn]"><left>182</left><top>0</top><width>170</width><height>36</height>
+  <include name="DVExtButton">
+    <param name="btn"/><param name="left" default="1464"/><param name="top" default="100"/><param name="visible" default="true"/>
+    <param name="h" default="36"/><param name="cl" default="304"/><param name="cw" default="48"/><param name="ct" default="2"/><param name="ch" default="32"/><param name="il" default="305"/><param name="iw" default="46"/><param name="it" default="3"/><param name="ih" default="30"/><param name="al" default="316"/><param name="at" default="6"/><param name="as" default="24"/><param name="tex" default="special://home/addons/service.cb1.ppi/resources/media/up.png"/>
+    <definition>
+        <control type="group"><visible>$PARAM[visible]</visible><left>$PARAM[left]</left><top>$PARAM[top]</top><width>352</width><height>$PARAM[h]</height>
+          <control type="button" id="$PARAM[btn]"><left>182</left><top>0</top><width>170</width><height>$PARAM[h]</height>
             <label/><font>CB1.InfoLeadCompact</font>
             <texturefocus border="6" colordiffuse="@@btn_sel@@">special://xbmc/media/cb1-chip.png</texturefocus>
             <texturenofocus/>
@@ -471,30 +493,50 @@
             <ondown>SetFocus(9710)</ondown><onleft>SetFocus(9710)</onleft><onright>SetFocus(9710)</onright>
           </control>
           <control type="group"><visible>!Control.HasFocus($PARAM[btn])</visible>
-            <control type="label"><left>0</left><top>0</top><width>292</width><height>36</height><align>right</align><aligny>center</aligny>
+            <control type="label"><left>0</left><top>0</top><width>292</width><height>$PARAM[h]</height><align>right</align><aligny>center</aligny>
               <font>CB1.InfoLead</font><fitfont>CB1.InfoLeadCompact</fitfont><textcolor>@@tx_head2@@</textcolor><label>@@ext_label@@</label>
               <wrapmultiline>false</wrapmultiline><scroll>false</scroll>
             </control>
-            <control type="image"><left>304</left><top>2</top><width>48</width><height>32</height>
+            <control type="image"><left>$PARAM[cl]</left><top>$PARAM[ct]</top><width>$PARAM[cw]</width><height>$PARAM[ch]</height>
               <texture border="6" colordiffuse="@@c_FF8C989E@@">special://xbmc/media/cb1-chip.png</texture>
             </control>
-            <control type="image"><left>305</left><top>3</top><width>46</width><height>30</height>
+            <control type="image"><left>$PARAM[il]</left><top>$PARAM[it]</top><width>$PARAM[iw]</width><height>$PARAM[ih]</height>
               <texture border="6" colordiffuse="FF12191D">special://xbmc/media/cb1-chip.png</texture>
             </control>
-            <control type="image"><left>316</left><top>6</top><width>24</width><height>24</height>
-              <texture colordiffuse="@@c_FFF2F5F6@@">special://home/addons/service.cb1.ppi/resources/media/up.png</texture>
+            <control type="image"><left>$PARAM[al]</left><top>$PARAM[at]</top><width>$PARAM[as]</width><height>$PARAM[as]</height>
+              <texture colordiffuse="@@c_FFF2F5F6@@">$PARAM[tex]</texture>
             </control>
           </control>
           <control type="group"><visible>Control.HasFocus($PARAM[btn])</visible>
-            <control type="label"><left>0</left><top>0</top><width>292</width><height>36</height><align>right</align><aligny>center</aligny>
+            <control type="label"><left>0</left><top>0</top><width>292</width><height>$PARAM[h]</height><align>right</align><aligny>center</aligny>
               <font>CB1.InfoLead</font><fitfont>CB1.InfoLeadCompact</fitfont><textcolor>FF000000</textcolor><label>@@ext_label@@</label>
               <wrapmultiline>false</wrapmultiline><scroll>false</scroll>
             </control>
-            <control type="image"><left>316</left><top>6</top><width>24</width><height>24</height>
-              <texture colordiffuse="FF000000">special://home/addons/service.cb1.ppi/resources/media/up.png</texture>
+            <control type="image"><left>$PARAM[al]</left><top>$PARAM[at]</top><width>$PARAM[as]</width><height>$PARAM[as]</height>
+              <texture colordiffuse="FF000000">$PARAM[tex]</texture>
             </control>
           </control>
         </control>
+    </definition>
+  </include>
+  <include name="DVProcessLayout"><param name="btnTop"/><param name="btnBot"/><param name="height"/><param name="background"/><param name="panel"/><param name="surface"/><param name="col1"/><param name="col2"/><param name="col3"/><param name="dv"/><param name="gauge"/><param name="memory"/><definition>
+      <control type="group" id="$PARAM[panel]">
+        <left>32</left><right>32</right><bottom>24</bottom><height>$PARAM[height]</height>
+        <control type="image" id="$PARAM[surface]"><left>-2</left><top>-20</top><width>1860</width><height>$PARAM[background]</height>
+          <texture border="24">@@panel_tex@@</texture>
+        </control>
+        <include content="DVColumnHeading"><param name="left" value="40"/><param name="rightGap" value="@@rg@@"/><param name="title" value="$LOCALIZE[41654]"/><param name="primary" value="$VAR[DVSourceFormat]"/><param name="secondary" value="$VAR[DVInputAudio]"/></include>
+        <include content="DVColumnHeading">
+          <param name="left" value="654"/><param name="title" value="$LOCALIZE[41697]"/>
+          <param name="primary" value="$VAR[DVPanelMode]"/><param name="primaryCaption" value="$LOCALIZE[42608]"/>
+          <param name="secondary" value="$VAR[DVPanelProfile]"/><param name="secondaryCaption" value="$LOCALIZE[43875]"/>
+          <param name="showCaptions" value="true"/><param name="valueLeft" value="170"/><param name="valueAlign" value="right"/><param name="secondaryColor" value="@@c_FFEEF2F3@@"/>
+        </include>
+        <include content="DVColumnHeading"><param name="left" value="1268"/><param name="rightGap" value="@@rg@@"/><param name="title" value="$LOCALIZE[40879]"/><param name="primary" value="$VAR[DVOutputFormat]"/><param name="secondary" value="$VAR[DVOutputAudio]"/></include>
+        <include content="DVAnalyzerHint"><param name="visible" value="@@top_on@@"/></include>
+        <include content="DVBitrate"><param name="left" value="312"/><param name="tag" value="vbr"/><param name="title" value="$LOCALIZE[49731]"/></include>
+        <include content="DVBitrate"><param name="left" value="1540"/><param name="tag" value="abr"/><param name="title" value="$LOCALIZE[49733]"/></include>
+        <include content="DVExtButton"><param name="btn" value="$PARAM[btnTop]"/><param name="left" value="1464"/><param name="top" value="100"/><param name="visible" value="@@top_on@@"/></include>
         <control type="grouplist" id="$PARAM[col1]"><left>40</left><top>108</top><width>548</width><height>1500</height><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords>
           <include>DVColumnSpacer</include>
           <include>DVInputFields</include>
@@ -521,6 +563,9 @@
         </control>
       </control>
       <include content="DVMeters"><param name="gauge" value="$PARAM[gauge]"/><param name="memory" value="$PARAM[memory]"/></include>
+      <!-- the two switches of the panel in the bottom strip (graphs on): screen coordinates, like the strip -->
+      <include content="DVAnalyzerHint"><param name="left" value="1496"/><param name="top" value="941"/><param name="visible" value="@@bot_on@@"/><param name="cl" value="310"/><param name="cw" value="42"/><param name="ct" value="10"/><param name="ch" value="24"/><param name="il" value="311"/><param name="iw" value="40"/><param name="it" value="11"/><param name="ih" value="22"/></include>
+      <include content="DVExtButton"><param name="btn" value="$PARAM[btnBot]"/><param name="left" value="1496"/><param name="top" value="994"/><param name="visible" value="@@bot_on@@"/><param name="h" value="28"/><param name="cl" value="310"/><param name="cw" value="42"/><param name="ct" value="2"/><param name="ch" value="24"/><param name="il" value="311"/><param name="iw" value="40"/><param name="it" value="3"/><param name="ih" value="22"/><param name="al" value="323"/><param name="at" value="6"/><param name="as" value="16"/><param name="tex" value="special://home/addons/service.cb1.ppi/resources/media/up-s.png"/></include>
     </definition></include>
   <include name="DVProcessPanel">
     <control type="image">
@@ -529,10 +574,10 @@
       <texture border="24">@@analyzer_tex@@</texture>
     </control>
     <control type="group" id="9500"><visible>!String.IsEqual(Window(playerprocessinfo).Property(DV.Analyzer),true) + String.IsEqual(Window(playerprocessinfo).Property(DV.Enhanced),true) + String.IsEqual(VideoPlayer.HdrType,dolbyvision)</visible>
-      <include content="DVProcessLayout"><param name="btn" value="9700"/><param name="height" value="860"/><param name="background" value="900"/><param name="panel" value="9600"/><param name="surface" value="9610"/><param name="col1" value="9620"/><param name="col2" value="9621"/><param name="col3" value="9622"/><param name="dv" value="true"/><param name="gauge" value="9400"/><param name="memory" value="9402"/></include>
+      <include content="DVProcessLayout"><param name="btnTop" value="@@b9700_top@@"/><param name="btnBot" value="@@b9700_bot@@"/><param name="height" value="860"/><param name="background" value="900"/><param name="panel" value="9600"/><param name="surface" value="9610"/><param name="col1" value="9620"/><param name="col2" value="9621"/><param name="col3" value="9622"/><param name="dv" value="true"/><param name="gauge" value="9400"/><param name="memory" value="9402"/></include>
     </control>
     <control type="group" id="9501"><visible>!String.IsEqual(Window(playerprocessinfo).Property(DV.Analyzer),true) + String.IsEqual(Window(playerprocessinfo).Property(DV.Enhanced),true) + !String.IsEqual(VideoPlayer.HdrType,dolbyvision)</visible>
-      <include content="DVProcessLayout"><param name="btn" value="9701"/><param name="height" value="700"/><param name="background" value="740"/><param name="panel" value="9601"/><param name="surface" value="9611"/><param name="col1" value="9630"/><param name="col2" value="9631"/><param name="col3" value="9632"/><param name="dv" value="false"/><param name="gauge" value="9401"/><param name="memory" value="9403"/></include>
+      <include content="DVProcessLayout"><param name="btnTop" value="@@b9701_top@@"/><param name="btnBot" value="@@b9701_bot@@"/><param name="height" value="700"/><param name="background" value="740"/><param name="panel" value="9601"/><param name="surface" value="9611"/><param name="col1" value="9630"/><param name="col2" value="9631"/><param name="col3" value="9632"/><param name="dv" value="false"/><param name="gauge" value="9401"/><param name="memory" value="9403"/></include>
     </control>
   </include>
   <include name="CB1PlaybackTab">

@@ -1,0 +1,40 @@
+#!/bin/sh
+# Binds the addon's CB1 files over /usr/share/kodi/media. Run by systemd before Kodi starts, so the
+# panel windows (loaded at GUI init) already read our files. The Kodi service falls back to doing it
+# itself (and reloading the skin) when this has not run.
+ADDON=/storage/.kodi/addons/service.cb1.ppi
+SRC="$ADDON/media"
+DST=/usr/share/kodi/media
+MARK=/run/service.cb1.ppi.bound
+
+unbind() {
+  while grep -q " $1 " /proc/mounts; do
+    umount -l "$1" || break
+  done
+}
+
+case "$1" in
+  start)
+    rm -f "$MARK"
+    # nothing generated yet (first start after an install or update): the Kodi service does it
+    [ -d "$SRC/cb1" ] || exit 0
+    for f in "$SRC"/*; do
+      [ -e "$f" ] || continue
+      dst="$DST/${f##*/}"
+      [ -e "$dst" ] || continue
+      unbind "$dst"
+      mount --bind "$f" "$dst"
+    done
+    if grep -q " $DST/cb1 " /proc/mounts; then
+      touch "$MARK"
+    fi
+    ;;
+  stop)
+    rm -f "$MARK"
+    for f in "$SRC"/*; do
+      [ -e "$f" ] || continue
+      unbind "$DST/${f##*/}"
+    done
+    ;;
+esac
+exit 0
