@@ -199,10 +199,10 @@ def generate():
                        or 'special://home/addons/service.cb1.ppi/resources/media/panel-round.png')
     # the core resizes the background of the modes window too: the frame is baked into it
     cm['switch_tex'] = (bake_panel(cm['bg_modes'], cm['bg_border'], 'switch', 'switch-masks.bin')
-                        or 'special://xbmc/media/cb1-switch-panel.png')
+                        or 'special://xbmc/media/cb1/$INFO[System.CB1Palette]/cb1-switch-panel.png')
     # the Video Analyzer strip of the new build: same frame as the panels, its own opacity
     cm['analyzer_tex'] = (bake_panel(cm['bg_analyzer'], cm['bg_border'], 'analyzer')
-                          or 'special://xbmc/media/cb1-glass.png')
+                          or 'special://xbmc/media/cb1/$INFO[System.CB1Palette]/cb1-switch-panel.png')
     hu = lang() == 'hu'
     cm['ext_label'] = 'Bővített' if hu else 'Extended'
     os.makedirs(OUT, exist_ok=True)
@@ -214,6 +214,22 @@ def generate():
         data = re.sub(r'\$LOCALIZE\[(\d+)\]', lambda mo: texts.get(int(mo.group(1)), mo.group(0)), data)
         with open(os.path.join(OUT, name), 'w', encoding='utf-8') as f:
             f.write(data)
+    # The core reads its theme colours (CB1Text, CB1Accent ...) from media/cb1/<Theme>.xml.
+    # Our bind mount hides those files, so write the same names with the addon's fixed colours
+    # (theme independent): otherwise the core's own labels (active tab ...) come out dark.
+    g = lambda k, d: cm.get(k, d)
+    th = {'CB1Text': g('c_FFF2F5F6', 'FFF2F5F6'), 'CB1Muted': g('c_FF7D8A90', 'FF7D8A90'),
+          'CB1Focus': g('btn_sel', g('hl', 'FF244D78')), 'CB1FocusText': 'FF000000',
+          'CB1Panel': g('bg_modes', 'FF0F1417'), 'CB1Active': 'FF3A4448',
+          'CB1Base': g('bg_modes', 'FF0F1417'), 'CB1Accent': g('c_FF65E18D', 'FF65E18D'),
+          'CB1Circuit': g('c_FF65E18D', 'FF65E18D'), 'CB1Track': g('c_FF8C989E', 'FF8C989E'),
+          'CB1Tool': g('c_FF65E18D', 'FF65E18D'), 'CB1SurfaceTint': g('c_FF8C989E', 'FF8C989E'),
+          'CB1Top': g('bg_modes', 'FF0F1417'), 'CB1Bottom': g('bg_modes', 'FF0F1417'),
+          'CB1Rule': 'FF353B3F', 'CB1Edge': 'FF353B3F', 'CB1SheetEdge': 'FF353B3F'}
+    body = '<colors>\n' + ''.join('  <color name="%s">%s</color>\n' % kv for kv in sorted(th.items())) + '</colors>\n'
+    for theme in ('Altair', 'Boreal', 'Frost', 'Ink', 'Vert'):
+        with open(os.path.join(OUT, theme + '.xml'), 'w', encoding='utf-8') as f:
+            f.write(body)
     log('generated: ' + ', '.join('%s=%s' % kv for kv in sorted(cm.items()) if not kv[0].startswith('c_')))
 
 
